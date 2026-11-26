@@ -16,6 +16,7 @@ import {
 import { getPortfolioData, type SocialLink } from "@/data/portfolio";
 import { InvertedCorner } from "@/components/ui/InvertedCorner";
 import { GooeyPillButton } from "@/components/ui/GooeyPillButton";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
@@ -67,24 +68,25 @@ export function MonumentalFooter() {
     >
       {/* Obsidian Rounded Container with 2 Theme-Aware Zero-Bleed Concave Cutouts */}
       <div className="relative overflow-hidden rounded-[28px] bg-[#0E0E0E] text-white transition-colors duration-500 lg:rounded-[32px] dark:bg-[#1A1A1A]">
-        {/* CUTOUT 1 (TOP-LEFT VERTICAL): 3 Electric Lime Social Circles */}
+        {/* CUTOUT 1 (TOP-LEFT VERTICAL): 3 Electric Lime Social Circles with Subtle Magnetic Hover */}
         <div className="absolute -top-[2px] -left-[2px] z-20 flex flex-row gap-1.5 rounded-br-[22px] bg-[var(--bg-canvas)] pt-[2px] pr-2.5 pb-2.5 pl-[2px] transition-colors duration-500 sm:flex-col sm:gap-2.5 sm:rounded-br-[28px] sm:pr-3.5 sm:pb-3.5">
           {footer.socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target={social.href.startsWith("http") ? "_blank" : undefined}
-              rel={
-                social.href.startsWith("http")
-                  ? "noopener noreferrer"
-                  : undefined
-              }
-              aria-label={social.label}
-              title={social.label}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D0FB6B] text-[#0E0E0E] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:bg-[#0E0E0E] hover:text-[#D0FB6B] sm:h-11 sm:w-11 dark:hover:bg-white dark:hover:text-[#0E0E0E]"
-            >
-              <SocialIcon type={social.icon} />
-            </a>
+            <Magnetic key={social.label} strength={5}>
+              <a
+                href={social.href}
+                target={social.href.startsWith("http") ? "_blank" : undefined}
+                rel={
+                  social.href.startsWith("http")
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+                aria-label={social.label}
+                title={social.label}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D0FB6B] text-[#0E0E0E] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 hover:bg-[#0E0E0E] hover:text-[#D0FB6B] sm:h-11 sm:w-11 dark:hover:bg-white dark:hover:text-[#0E0E0E]"
+              >
+                <SocialIcon type={social.icon} />
+              </a>
+            </Magnetic>
           ))}
 
           <InvertedCorner
@@ -99,20 +101,22 @@ export function MonumentalFooter() {
           />
         </div>
 
-        {/* CUTOUT 2 (TOP-RIGHT HORIZONTAL): Back-to-Top Notch */}
+        {/* CUTOUT 2 (TOP-RIGHT HORIZONTAL): Back-to-Top Notch with Subtle Magnetic Hover */}
         <div className="absolute -top-[2px] -right-[2px] z-20 rounded-bl-[22px] bg-[var(--bg-canvas)] pt-[2px] pr-[2px] pb-2.5 pl-2.5 transition-colors duration-500 sm:rounded-bl-[28px] sm:pb-3.5 sm:pl-3.5">
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.08] bg-[#F3F3F3] px-3 py-1.5 text-[11px] font-medium text-[#0E0E0E] transition-colors duration-300 hover:border-[#D0FB6B] hover:bg-[#D0FB6B] hover:text-[#0E0E0E] sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs dark:border-white/[0.10] dark:bg-[#1A1A1A] dark:text-white dark:hover:bg-[#D0FB6B] dark:hover:text-[#0E0E0E]"
-          >
-            <span className="hidden sm:inline">{footer.backToTopLabel}</span>
-            <span className="sm:hidden">{ui.backToTopMobile}</span>
-            <ArrowUp
-              size={13}
-              className="transition-transform duration-300 group-hover:-translate-y-0.5 sm:h-3.5 sm:w-3.5"
-            />
-          </button>
+          <Magnetic strength={5}>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.08] bg-[#F3F3F3] px-3 py-1.5 text-[11px] font-medium text-[#0E0E0E] transition-colors duration-300 hover:border-[#D0FB6B] hover:bg-[#D0FB6B] hover:text-[#0E0E0E] sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs dark:border-white/[0.10] dark:bg-[#1A1A1A] dark:text-white dark:hover:bg-[#D0FB6B] dark:hover:text-[#0E0E0E]"
+            >
+              <span className="hidden sm:inline">{footer.backToTopLabel}</span>
+              <span className="sm:hidden">{ui.backToTopMobile}</span>
+              <ArrowUp
+                size={13}
+                className="transition-transform duration-300 group-hover:-translate-y-0.5 sm:h-3.5 sm:w-3.5"
+              />
+            </button>
+          </Magnetic>
 
           <InvertedCorner
             corner="top-right"

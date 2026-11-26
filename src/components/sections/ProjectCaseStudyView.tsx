@@ -355,9 +355,15 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
 
         {/* Next Project Navigation Banner */}
         <section className="mt-16">
-          <div className="relative overflow-hidden rounded-[24px] bg-[#0E0E0E] p-7 text-white sm:p-10 dark:border dark:border-white/[0.10] dark:bg-[#1A1A1A]">
+          <div
+            data-cursor="arrow"
+            className="relative overflow-hidden rounded-[24px] bg-[#0E0E0E] p-7 text-white sm:p-10 dark:border dark:border-white/[0.10] dark:bg-[#1A1A1A]"
+          >
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-              <div>
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className="group block"
+              >
                 <p className="text-xs font-medium tracking-wider text-[#D0FB6B] uppercase">
                   {ui.caseStudyNextEyebrow} /{nextProject.index}
                 </p>
@@ -367,7 +373,7 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
                 <p className="mt-2.5 max-w-[540px] text-sm leading-relaxed font-normal text-[#9E9E9E]">
                   {nextProject.impactMetric}
                 </p>
-              </div>
+              </Link>
 
               <GooeyPillButton
                 label={ui.caseStudyNextCta}

@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Eye, GraduationCap } from "lucide-react";
 import { getPortfolioData } from "@/data/portfolio";
 import { CertificateModal } from "@/components/ui/CertificateModal";
+import { CountUpMetric } from "@/components/ui/CountUpMetric";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -197,10 +198,10 @@ export function AboutSection() {
         {...reveal(0.06)}
         className="grid grid-cols-1 divide-y divide-black/[0.08] rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] transition-colors duration-500 sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-white/[0.10] dark:border-white/[0.10] dark:bg-[#1A1A1A]"
       >
-        {metrics.map((item) => (
-          <div key={item.label} className="px-7 py-6 sm:px-8 sm:py-7">
+        {metrics.map((item, idx) => (
+          <div key={idx} className="px-7 py-6 sm:px-8 sm:py-7">
             <p className="text-[30px] leading-tight font-normal tracking-[-0.03em] text-[#0E0E0E] tabular-nums sm:text-[34px] dark:text-white">
-              {item.value}
+              <CountUpMetric value={item.value} />
             </p>
             <p className="mt-1 text-[13.5px] font-normal text-[#6B6B6B] dark:text-[#9E9E9E]">
               {item.label}
@@ -251,7 +252,7 @@ export function AboutSection() {
         {about.certifications.map((cert) => (
           <div
             key={cert.id}
-            className="flex flex-col items-start gap-4 rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] p-4 transition-colors hover:border-black/20 sm:flex-row sm:items-center sm:gap-5 sm:p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A] dark:hover:border-white/25"
+            className="group flex flex-col items-start gap-4 rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] p-4 transition-colors duration-300 hover:border-black/25 sm:flex-row sm:items-center sm:gap-5 sm:p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A] dark:hover:border-white/25"
           >
             <button
               type="button"
@@ -262,7 +263,7 @@ export function AboutSection() {
               <img
                 src={cert.image}
                 alt={cert.title}
-                className="h-full w-auto max-w-full rounded-[6px] object-contain shadow-[0_6px_18px_rgba(0,0,0,0.10)] dark:shadow-[0_8px_20px_rgba(0,0,0,0.45)]"
+                className="h-full w-auto max-w-full rounded-[6px] object-contain shadow-[0_6px_18px_rgba(0,0,0,0.10)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] dark:shadow-[0_8px_20px_rgba(0,0,0,0.45)]"
               />
             </button>
 

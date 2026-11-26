@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { getPortfolioData, type ProjectCaseStudy } from "@/data/portfolio";
-import { useCustomCursor } from "@/components/providers/CursorProvider";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -31,7 +30,6 @@ function ProjectCard({
   delay?: number;
 }) {
   const prefersReducedMotion = useReducedMotion();
-  const { enterProjectCard, leaveProjectCard } = useCustomCursor();
 
   return (
     <motion.article
@@ -42,13 +40,10 @@ function ProjectCard({
     >
       <Link
         href={`/projects/${project.slug}`}
-        onMouseEnter={() => enterProjectCard(project.shortTitle)}
-        onMouseLeave={leaveProjectCard}
-        onClick={leaveProjectCard}
         className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0E0E0E] dark:focus-visible:outline-[#D0FB6B]"
       >
         {/* 1. Outer Clip Wrapper (Sibling Notch Overlaps Dark Box Corner With Zero Sliver) */}
-        <div className="relative overflow-hidden">
+        <div data-cursor="arrow" className="relative overflow-hidden">
           {/* Soft Gray Editorial Media Box (No Outer Border, Generous Top Clearance pt-12 sm:pt-14) */}
           <div className="flex aspect-[16/11] w-full items-center justify-center overflow-hidden rounded-[24px] bg-[#E6E7EA] px-5 pt-12 pb-5 transition-colors duration-500 sm:px-7 sm:pt-14 sm:pb-7 dark:bg-[#1E1F22]">
             <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-white p-2 shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] sm:p-3">

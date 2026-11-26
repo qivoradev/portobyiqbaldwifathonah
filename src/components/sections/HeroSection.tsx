@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getPortfolioData } from "@/data/portfolio";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useLenisScroll } from "@/components/providers/LenisProvider";
+import { CountUpMetric } from "@/components/ui/CountUpMetric";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -71,10 +72,10 @@ export function HeroSection() {
               {...reveal(0.18)}
               className="mt-10 grid max-w-[430px] grid-cols-3 gap-6 lg:mt-12"
             >
-              {hero.stats.map((stat) => (
-                <div key={stat.label}>
+              {hero.stats.map((stat, idx) => (
+                <div key={idx}>
                   <p className="text-[26px] leading-tight font-normal tracking-[-0.03em] text-[#0E0E0E] tabular-nums md:text-[32px] dark:text-white">
-                    {stat.value}
+                    <CountUpMetric value={stat.value} />
                   </p>
                   <p className="mt-0.5 text-[12.5px] font-normal text-[#6B6B6B] dark:text-[#9E9E9E]">
                     {stat.label}

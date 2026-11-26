@@ -56,6 +56,7 @@ export function DashboardLightbox({
         <img
           src={src}
           alt={title}
+          data-cursor={open ? undefined : "zoom"}
           onClick={() => {
             setZoomed(false);
             setOpen(true);
