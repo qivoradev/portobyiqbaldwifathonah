@@ -70,12 +70,6 @@ export interface ProjectTopCompanyRow {
   totalLaidOff: string;
 }
 
-export interface ProjectWorkflowStage {
-  index: string;
-  title: string;
-  detail: string;
-}
-
 export interface ProjectCaseStudy {
   slug: string;
   index: string;
@@ -86,6 +80,7 @@ export interface ProjectCaseStudy {
   tags: string[];
   thumbnail: string;
   liveDashboardUrl?: string;
+  githubUrl?: string;
   impactMetric: string;
   datasetMeta: {
     volume: string;
@@ -105,9 +100,6 @@ export interface ProjectCaseStudy {
   overviewAndQuestions?: ProjectOverviewQuestions;
   detailedInsights?: ProjectDetailedInsight[];
   topCompaniesTable?: ProjectTopCompanyRow[];
-  dashboardFeatures?: ProjectFindingItem[];
-  workflowStages?: ProjectWorkflowStage[];
-  repositoryStructure?: string;
 }
 
 export interface CapabilityItem {
@@ -185,6 +177,10 @@ export interface UiLabels {
   caseStudyTools: string;
   caseStudyZoomHint: string;
   caseStudyLiveDashboard: string;
+  caseStudyViewGithub: string;
+  caseStudyRepoBannerTitle: string;
+  caseStudyRepoBannerSub: string;
+  caseStudyRepoBannerCta: string;
   caseStudyBusinessContext: string;
   caseStudyKeyFindings: string;
   caseStudyRecommendations: string;
@@ -213,9 +209,6 @@ export interface UiLabels {
     stage: string;
     totalLaidOff: string;
   };
-  caseStudyDashboardFeaturesTitle: string;
-  caseStudyWorkflowTitle: string;
-  caseStudyRepoTitle: string;
   caseStudyNextEyebrow: string;
   caseStudyNextCta: string;
   notFoundTitle: string;
@@ -368,6 +361,8 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         thumbnail: "/images/layoffs-dashboard.jpg",
         liveDashboardUrl:
           "https://datastudio.google.com/reporting/9951d45c-28b4-42a9-81f2-cefb0c635cb8",
+        githubUrl:
+          "https://github.com/qivoradev/global-layoffs-analysis-2020-2026",
         impactMetric:
           "Proyek analisis data end-to-end—mencakup data cleaning SQL, exploratory data analysis (EDA), hingga dashboard interaktif Google Looker Studio—untuk memetakan tren dan dampak PHK global sepanjang 2020–2026.",
         datasetMeta: {
@@ -453,47 +448,6 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
           { rank: 9, company: "Tesla", industry: "Transportation", stage: "Post-IPO", totalLaidOff: "14.500" },
           { rank: 10, company: "Google", industry: "Consumer", stage: "Post-IPO", totalLaidOff: "13.749" },
         ],
-        dashboardFeatures: [
-          {
-            label: "Filter Interaktif",
-            detail:
-              "Kontrol dinamis untuk Rentang Tanggal, Industri (industry), dan Negara (country).",
-          },
-          {
-            label: "Baris KPI (4 Scorecard)",
-            detail:
-              "Total karyawan PHK, jumlah perusahaan terdampak, rata-rata persentase PHK, dan cakupan negara.",
-          },
-          {
-            label: "Tata Letak Visualisasi 2×2",
-            detail:
-              "(1) Diagram Deret Waktu Tren PHK Bulanan (2020–2026) berbasis agregasi Year Month; (2) Diagram Batang Horizontal Top 10 Industri Terdampak PHK lengkap label data; (3) Diagram Batang Horizontal Top 10 Negara dengan PHK Tertinggi; (4) Tabel Peringkat Top 10 Perusahaan Terdampak PHK beserta industri & tahap pendanaan.",
-          },
-        ],
-        workflowStages: [
-          {
-            index: "01",
-            title: "Data Cleaning (SQL – MySQL / DBeaver)",
-            detail:
-              "Menghapus duplikat dengan window function (ROW_NUMBER()), menstandarisasi teks (trimming spasi, penyeragaman nama industri & negara), konversi format tanggal ke tipe DATE, dan penanganan nilai kosong (NULL / blank) pada kolom metrik utama.",
-          },
-          {
-            index: "02",
-            title: "Validasi Dataset (Microsoft Excel / Google Sheets)",
-            detail:
-              "Memastikan konsistensi tipe kolom numerik (total_laid_off, percentage_laid_off) dan kelengkapan dataset bersih (Clean_Layoffs_Data) sebelum dihubungkan ke Looker Studio.",
-          },
-          {
-            index: "03",
-            title: "Visualisasi & Storytelling (Google Looker Studio)",
-            detail:
-              "Kanvas abu-abu muda (#F5F5F5), kartu putih (#FFFFFF) berbatas tipis, label angka langsung, serta penghapusan kategori gabungan Lainnya agar peringkat Top 10 terbaca akurat.",
-          },
-        ],
-        repositoryStructure: `├── sql/
-│   └── layoffs_cleaning_eda.sql       # Skrip SQL analisis & eksplorasi data
-├── Clean_Layoffs_Data.csv             # Dataset bersih siap analisis
-└── README.md                          # Dokumentasi proyek`,
       },
       {
         slug: "pizza-sales-performance-dashboard",
@@ -504,6 +458,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         category: "Business Intelligence",
         tags: ["Excel", "Looker Studio"],
         thumbnail: "/images/pizza-dashboard.png",
+        githubUrl: "https://github.com/qivoradev",
         impactMetric:
           "Evaluasi penjualan tahunan ($817.860,05 dari 21.350 transaksi), pola jam sibuk operasional, distribusi kategori menu, dan Top 5 SKU dalam dashboard BI interaktif.",
         datasetMeta: {
@@ -580,6 +535,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         category: "Public Data Analytics",
         tags: ["Excel"],
         thumbnail: "/images/nyc-dashboard.png",
+        githubUrl: "https://github.com/qivoradev",
         impactMetric:
           "Analisis 238.421 catatan kecelakaan lalu lintas NYC (2021–2023) untuk memetakan wilayah rawan, jam puncak, dan akar penyebab utama berbasis kerangka PAR.",
         datasetMeta: {
@@ -827,14 +783,20 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       caseStudyRole: "PERAN",
       caseStudyTools: "TOOLS",
       caseStudyZoomHint: "Perbesar Dashboard",
-      caseStudyLiveDashboard: "Buka Live Dashboard",
+      caseStudyLiveDashboard: "Buka Dashboard",
+      caseStudyViewGithub: "Lihat di GitHub",
+      caseStudyRepoBannerTitle:
+        "Ingin melihat detail teknis, skrip SQL, & dataset?",
+      caseStudyRepoBannerSub:
+        "Dokumentasi lengkap, alur pembersihan data, dan berkas proyek tersedia di GitHub.",
+      caseStudyRepoBannerCta: "Buka GitHub",
       caseStudyBusinessContext: "Latar Belakang Bisnis",
       caseStudyKeyFindings: "Temuan Utama",
       caseStudyRecommendations: "Rekomendasi Strategis",
       caseStudyActionable: "Strategi Siap Eksekusi",
-      caseStudyParTitle: "Kerangka PAR (Problem – Action – Result)",
+      caseStudyParTitle: "Kerangka PAR",
       caseStudyParSub:
-        "Pendekatan terstruktur untuk memetakan persoalan keselamatan publik dari data mentah hingga kesimpulan utama.",
+        "Pendekatan terstruktur (Problem – Action – Result) untuk memetakan persoalan keselamatan publik dari data mentah hingga kesimpulan utama.",
       caseStudyParLabels: {
         problemTitle: "Permasalahan Utama",
         actionTitle: "Tindakan & Pemodelan Data",
@@ -848,9 +810,9 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         soWhat: "So What (Makna)",
         nowWhat: "Now What (Aksi)",
       },
-      caseStudyOverviewTitle: "Ringkasan Proyek & Pertanyaan Utama",
+      caseStudyOverviewTitle: "Ringkasan & Fokus Analisis",
       caseStudyQuestionsHeading: "Empat Pertanyaan Utama Analisis",
-      caseStudyTopCompaniesTitle: "Top 10 Perusahaan Terdampak PHK",
+      caseStudyTopCompaniesTitle: "Top 10 Perusahaan Terdampak",
       caseStudyTopCompaniesCols: {
         rank: "#",
         company: "Perusahaan",
@@ -858,9 +820,6 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         stage: "Tahap (Stage)",
         totalLaidOff: "Total Karyawan PHK",
       },
-      caseStudyDashboardFeaturesTitle: "Fitur Dashboard (Looker Studio)",
-      caseStudyWorkflowTitle: "Alur Kerja & Metodologi",
-      caseStudyRepoTitle: "Struktur Repositori",
       caseStudyNextEyebrow: "• Studi Kasus Lainnya",
       caseStudyNextCta: "Buka Studi Kasus",
       notFoundTitle: "Halaman atau studi kasus tidak ditemukan.",
@@ -930,6 +889,8 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         thumbnail: "/images/layoffs-dashboard.jpg",
         liveDashboardUrl:
           "https://datastudio.google.com/reporting/9951d45c-28b4-42a9-81f2-cefb0c635cb8",
+        githubUrl:
+          "https://github.com/qivoradev/global-layoffs-analysis-2020-2026",
         impactMetric:
           "End-to-end data analytics project—covering SQL data cleaning, exploratory data analysis (EDA), and an interactive Google Looker Studio dashboard—mapping global layoff trends and workforce impact across 2020–2026.",
         datasetMeta: {
@@ -1015,47 +976,6 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
           { rank: 9, company: "Tesla", industry: "Transportation", stage: "Post-IPO", totalLaidOff: "14,500" },
           { rank: 10, company: "Google", industry: "Consumer", stage: "Post-IPO", totalLaidOff: "13,749" },
         ],
-        dashboardFeatures: [
-          {
-            label: "Interactive Filter Controls",
-            detail:
-              "Dynamic filtering across Date Range, Industry (industry), and Country (country).",
-          },
-          {
-            label: "KPI Scorecard Row (4 Metrics)",
-            detail:
-              "Total laid-off employees, affected companies count, average layoff percentage, and country coverage.",
-          },
-          {
-            label: "2×2 Analytical Visual Grid",
-            detail:
-              "(1) Monthly Layoff Trend Time-Series Chart (2020–2026) aggregated by Year Month; (2) Top 10 Industries Horizontal Bar Chart with direct data labels; (3) Top 10 Countries Horizontal Bar Chart; (4) Top 10 Companies Ranking Table with industry & funding stage breakdown.",
-          },
-        ],
-        workflowStages: [
-          {
-            index: "01",
-            title: "Data Cleaning (SQL – MySQL / DBeaver)",
-            detail:
-              "Removed duplicate records using window functions (ROW_NUMBER()), standardized text strings (whitespace trimming, unified industry & country labels), converted raw date strings to DATE type, and handled NULL/blank values across core metric columns.",
-          },
-          {
-            index: "02",
-            title: "Dataset Validation (Microsoft Excel / Google Sheets)",
-            detail:
-              "Verified numeric column consistency (total_laid_off, percentage_laid_off) and schema completeness on the final dataset (Clean_Layoffs_Data) prior to BI ingestion.",
-          },
-          {
-            index: "03",
-            title: "Visualization & Storytelling (Google Looker Studio)",
-            detail:
-              "Designed on a soft gray canvas (#F5F5F5) with crisp white cards (#FFFFFF), direct data labels, and ungrouped Top 10 rankings for immediate executive readability.",
-          },
-        ],
-        repositoryStructure: `├── sql/
-│   └── layoffs_cleaning_eda.sql       # SQL data cleaning & EDA script
-├── Clean_Layoffs_Data.csv             # Analysis-ready cleaned dataset
-└── README.md                          # Project documentation`,
       },
       {
         slug: "pizza-sales-performance-dashboard",
@@ -1066,6 +986,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         category: "Business Intelligence",
         tags: ["Excel", "Looker Studio"],
         thumbnail: "/images/pizza-dashboard.png",
+        githubUrl: "https://github.com/qivoradev",
         impactMetric:
           "Annual sales evaluation ($817,860.05 across 21,350 orders), operational peak-hour patterns, menu category balance, and Top 5 SKUs in an interactive BI dashboard.",
         datasetMeta: {
@@ -1142,6 +1063,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         category: "Public Data Analytics",
         tags: ["Excel"],
         thumbnail: "/images/nyc-dashboard.png",
+        githubUrl: "https://github.com/qivoradev",
         impactMetric:
           "Analysis of 238,421 NYC motor vehicle collision records (2021–2023) mapping high-risk boroughs, peak hours, and primary root causes using the PAR framework.",
         datasetMeta: {
@@ -1390,14 +1312,20 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       caseStudyRole: "ROLE",
       caseStudyTools: "TOOLS",
       caseStudyZoomHint: "Enlarge Dashboard",
-      caseStudyLiveDashboard: "Open Live Dashboard",
+      caseStudyLiveDashboard: "Live Dashboard",
+      caseStudyViewGithub: "View on GitHub",
+      caseStudyRepoBannerTitle:
+        "Want to inspect the SQL scripts, methodology, & dataset?",
+      caseStudyRepoBannerSub:
+        "Full technical documentation, cleaning workflow, and project files are available on GitHub.",
+      caseStudyRepoBannerCta: "Open GitHub",
       caseStudyBusinessContext: "Business Context",
       caseStudyKeyFindings: "Key Findings",
       caseStudyRecommendations: "Strategic Recommendations",
       caseStudyActionable: "Actionable Strategy",
-      caseStudyParTitle: "PAR Framework (Problem – Action – Result)",
+      caseStudyParTitle: "PAR Framework",
       caseStudyParSub:
-        "A structured methodology mapping public safety challenges from raw data to quantitative outcomes.",
+        "A structured methodology (Problem – Action – Result) mapping public safety challenges from raw data to quantitative outcomes.",
       caseStudyParLabels: {
         problemTitle: "Core Problem",
         actionTitle: "Data Cleaning & Modeling",
@@ -1411,9 +1339,9 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         soWhat: "So What (Meaning)",
         nowWhat: "Now What (Action)",
       },
-      caseStudyOverviewTitle: "Project Overview & Key Questions",
+      caseStudyOverviewTitle: "Overview & Analysis Focus",
       caseStudyQuestionsHeading: "Four Core Analytical Questions",
-      caseStudyTopCompaniesTitle: "Top 10 Companies Affected by Layoffs",
+      caseStudyTopCompaniesTitle: "Top 10 Companies Affected",
       caseStudyTopCompaniesCols: {
         rank: "#",
         company: "Company",
@@ -1421,9 +1349,6 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         stage: "Funding Stage",
         totalLaidOff: "Total Laid Off",
       },
-      caseStudyDashboardFeaturesTitle: "Dashboard Features (Looker Studio)",
-      caseStudyWorkflowTitle: "Workflow & Methodology",
-      caseStudyRepoTitle: "Repository Structure",
       caseStudyNextEyebrow: "• Other Case Study",
       caseStudyNextCta: "Open Case Study",
       notFoundTitle: "Page or case study not found.",

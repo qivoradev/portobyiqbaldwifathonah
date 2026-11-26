@@ -12,6 +12,19 @@ import { DashboardLightbox } from "@/components/ui/DashboardLightbox";
 import { MonumentalFooter } from "@/components/sections/MonumentalFooter";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
+function GithubSmallIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className="h-3.5 w-3.5 shrink-0"
+      aria-hidden="true"
+    >
+      <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+    </svg>
+  );
+}
+
 export function ProjectCaseStudyView({ slug }: { slug: string }) {
   const { lang } = useLanguage();
   const { ui } = getPortfolioData(lang);
@@ -67,20 +80,38 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
             {project.impactMetric}
           </p>
 
-          {project.liveDashboardUrl && (
-            <div className="mt-6">
-              <a
-                href={project.liveDashboardUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#0E0E0E] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#242424] dark:bg-[#D0FB6B] dark:text-[#0E0E0E] dark:hover:bg-[#bce855]"
-              >
-                <span>{ui.caseStudyLiveDashboard}</span>
-                <ArrowUpRight
-                  size={15}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </a>
+          {(project.liveDashboardUrl || project.githubUrl) && (
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              {project.liveDashboardUrl && (
+                <a
+                  href={project.liveDashboardUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#0E0E0E] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#242424] dark:bg-[#D0FB6B] dark:text-[#0E0E0E] dark:hover:bg-[#bce855]"
+                >
+                  <span>{ui.caseStudyLiveDashboard}</span>
+                  <ArrowUpRight
+                    size={15}
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              )}
+
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-[#F3F3F3] px-4.5 py-2.5 text-xs font-medium text-[#0E0E0E] transition-colors hover:bg-[#EAEAEA] dark:border-white/[0.10] dark:bg-[#1A1A1A] dark:text-white dark:hover:bg-[#242424]"
+                >
+                  <GithubSmallIcon />
+                  <span>{ui.caseStudyViewGithub}</span>
+                  <ArrowUpRight
+                    size={14}
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              )}
             </div>
           )}
 
@@ -305,91 +336,6 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
             </section>
           )}
 
-          {project.dashboardFeatures && project.dashboardFeatures.length > 0 && (
-            <section className="rounded-[22px] border border-black/[0.08] bg-[#F3F3F3] p-6 sm:p-8 dark:border-white/[0.10] dark:bg-[#1A1A1A]">
-              <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                04 • {ui.caseStudyDashboardFeaturesTitle}
-              </p>
-              <h2 className="mt-2 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
-                {ui.caseStudyDashboardFeaturesTitle}
-              </h2>
-
-              <div className="mt-6 divide-y divide-black/[0.08] dark:divide-white/[0.10]">
-                {project.dashboardFeatures.map((feature, idx) => (
-                  <div
-                    key={feature.label}
-                    className="flex flex-col gap-2 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6"
-                  >
-                    <div className="flex shrink-0 items-center gap-2.5 sm:w-[240px]">
-                      <span className="text-xs font-medium text-[#0E0E0E] tabular-nums dark:text-[#D0FB6B]">
-                        0{idx + 1}
-                      </span>
-                      <h3 className="text-[15.5px] font-medium text-[#0E0E0E] dark:text-white">
-                        {feature.label}
-                      </h3>
-                    </div>
-                    <p className="flex-1 text-[15px] leading-[1.7] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
-                      {feature.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {project.workflowStages && project.workflowStages.length > 0 && (
-            <section>
-              <div className="mb-5">
-                <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                  05 • {ui.caseStudyWorkflowTitle}
-                </p>
-                <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
-                  {ui.caseStudyWorkflowTitle}
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                {project.workflowStages.map((stage) => (
-                  <div
-                    key={stage.index}
-                    className="flex flex-col justify-between rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A]"
-                  >
-                    <div>
-                      <span className="inline-flex items-center rounded-full bg-[#D0FB6B] px-3 py-1 text-xs font-medium text-[#0E0E0E] tabular-nums">
-                        {stage.index}
-                      </span>
-                      <h3 className="mt-4 text-base font-medium tracking-[-0.015em] text-[#0E0E0E] dark:text-white">
-                        {stage.title}
-                      </h3>
-                      <p className="mt-2 text-[14.5px] leading-[1.68] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
-                        {stage.detail}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {project.repositoryStructure && (
-            <section>
-              <div className="mb-5">
-                <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                  06 • {ui.caseStudyRepoTitle}
-                </p>
-                <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
-                  {ui.caseStudyRepoTitle}
-                </h2>
-              </div>
-
-              <div className="overflow-x-auto rounded-[20px] border border-black/[0.08] bg-[#0E0E0E] p-6 font-mono text-xs leading-[1.85] text-white/90 sm:text-[13px] dark:border-white/[0.10] dark:bg-[#141414]">
-                <pre className="m-0">
-                  <code>{project.repositoryStructure}</code>
-                </pre>
-              </div>
-            </section>
-          )}
-
           {/* CONDITIONAL STRUCTURE A: PIZZA SALES */}
           {project.businessContext && (
             <section className="rounded-[22px] border border-black/[0.08] bg-[#F3F3F3] p-6 sm:p-8 dark:border-white/[0.10] dark:bg-[#1A1A1A]">
@@ -478,7 +424,7 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
             <section>
               <div className="mb-5">
                 <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                  01 • Analytical Methodology
+                  01 • {ui.caseStudyParTitle}
                 </p>
                 <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
                   {ui.caseStudyParTitle}
@@ -545,7 +491,7 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
               <section>
                 <div className="mb-5">
                   <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                    02 • Strategic Decision Matrix
+                    02 • {ui.caseStudyWswTitle}
                   </p>
                   <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
                     {ui.caseStudyWswTitle}
@@ -600,6 +546,34 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
                 </div>
               </section>
             )}
+
+          {/* COMPACT REPOSITORY BANNER (For all projects with githubUrl) */}
+          {project.githubUrl && (
+            <section className="flex flex-col gap-4 rounded-[20px] border border-black/[0.06] bg-[#F3F3F3] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-white/[0.08] dark:bg-[#161619]">
+              <div className="max-w-[620px]">
+                <h3 className="text-[15px] font-medium text-[#0E0E0E] dark:text-white">
+                  {ui.caseStudyRepoBannerTitle}
+                </h3>
+                <p className="mt-1 text-[13.5px] leading-relaxed font-normal text-[#6B6B6B] dark:text-[#9E9E9E]">
+                  {ui.caseStudyRepoBannerSub}
+                </p>
+              </div>
+
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-black/[0.08] bg-white px-5 py-2.5 text-xs font-medium text-[#0E0E0E] transition-colors hover:bg-[#EAEAEA] sm:self-center dark:border-white/[0.10] dark:bg-[#242424] dark:text-white dark:hover:bg-[#2E2E2E]"
+              >
+                <GithubSmallIcon />
+                <span>{ui.caseStudyRepoBannerCta}</span>
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </a>
+            </section>
+          )}
         </div>
 
         {/* Next Project Navigation Banner */}
