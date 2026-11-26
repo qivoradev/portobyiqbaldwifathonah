@@ -281,8 +281,8 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       secondaryCta: { label: "Hubungi Saya", href: "/#kontak" },
       stats: [
         { value: "259K+", label: "Data dianalisis" },
+        { value: "$817K+", label: "Omzet dianalisis" },
         { value: "02", label: "Studi kasus penuh" },
-        { value: "3 Tools", label: "SQL, Excel, Looker" },
       ],
       availabilityLabel: "Tersedia untuk kerja",
       availabilityAriaLabel: "Hubungi Iqbal Dwi Fathonah",
@@ -603,7 +603,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       ],
       socials: sharedSocials,
       copyright:
-        "© 2026 Iqbal Dwi Fathonah (iqbaldf.). Dibangun dengan presisi data.",
+        "© 2026 Iqbal Dwi Fathonah. Hak cipta dilindungi.",
     },
     ui: {
       navMenuTitle: "• Navigasi",
@@ -688,8 +688,8 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       secondaryCta: { label: "Contact Me", href: "/#kontak" },
       stats: [
         { value: "259K+", label: "Records analyzed" },
+        { value: "$817K+", label: "Revenue analyzed" },
         { value: "02", label: "Full case studies" },
-        { value: "3 Tools", label: "SQL, Excel, Looker" },
       ],
       availabilityLabel: "Available for work",
       availabilityAriaLabel: "Contact Iqbal Dwi Fathonah",
@@ -1011,7 +1011,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       ],
       socials: sharedSocials,
       copyright:
-        "© 2026 Iqbal Dwi Fathonah (iqbaldf.). Built with analytical precision.",
+        "© 2026 Iqbal Dwi Fathonah. All rights reserved.",
     },
     ui: {
       navMenuTitle: "• Navigation",

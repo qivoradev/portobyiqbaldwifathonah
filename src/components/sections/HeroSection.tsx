@@ -49,10 +49,10 @@ export function HeroSection() {
               {hero.headlineLine1}
             </motion.h1>
 
-            {/* Primary & Secondary CTA Row */}
+            {/* Primary CTA */}
             <motion.div
               {...reveal(0.12)}
-              className="mt-6 flex flex-wrap items-center gap-3"
+              className="mt-6 flex flex-wrap items-center"
             >
               <Link
                 href={hero.primaryCta.href}
@@ -63,17 +63,6 @@ export function HeroSection() {
                 className="inline-flex h-[44px] items-center justify-center rounded-xl bg-[#0E0E0E] px-5 text-[14px] font-medium text-white transition-colors duration-200 hover:bg-[#242424] dark:bg-[#D0FB6B] dark:text-[#0E0E0E] dark:hover:bg-[#dcfb8e]"
               >
                 {hero.primaryCta.label}
-              </Link>
-
-              <Link
-                href={hero.secondaryCta.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTarget("#kontak");
-                }}
-                className="inline-flex h-[44px] items-center justify-center rounded-xl border border-black/[0.08] bg-white px-5 text-[14px] font-medium text-[#0E0E0E] transition-colors duration-200 hover:bg-[#EAEAEA] dark:border-white/[0.10] dark:bg-[#1A1A1A] dark:text-white dark:hover:bg-[#242424]"
-              >
-                {hero.secondaryCta.label}
               </Link>
             </motion.div>
 
