@@ -10,6 +10,8 @@ interface DashboardLightboxProps {
   category: string;
   tags: string[];
   zoomHintLabel?: string;
+  liveDashboardUrl?: string;
+  liveDashboardLabel?: string;
 }
 
 export function DashboardLightbox({
@@ -18,6 +20,8 @@ export function DashboardLightbox({
   category,
   tags,
   zoomHintLabel = "Perbesar Dashboard",
+  liveDashboardUrl,
+  liveDashboardLabel = "Buka Live Dashboard",
 }: DashboardLightboxProps) {
   const [open, setOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
@@ -40,17 +44,31 @@ export function DashboardLightbox({
             <span>{title}</span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setZoomed(false);
-              setOpen(true);
-            }}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-xs font-medium text-[#0E0E0E] transition-colors hover:bg-[#EAEAEA] dark:border-white/[0.10] dark:bg-[#242424] dark:text-white dark:hover:bg-[#2E2E2E]"
-          >
-            <ZoomIn size={13} />
-            <span>{zoomHintLabel}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {liveDashboardUrl && (
+              <a
+                href={liveDashboardUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#D0FB6B] px-3.5 py-1.5 text-xs font-medium text-[#0E0E0E] transition-transform duration-300 hover:scale-[1.02]"
+              >
+                <span>{liveDashboardLabel}</span>
+                <ExternalLink size={13} />
+              </a>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                setZoomed(false);
+                setOpen(true);
+              }}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-xs font-medium text-[#0E0E0E] transition-colors hover:bg-[#EAEAEA] dark:border-white/[0.10] dark:bg-[#242424] dark:text-white dark:hover:bg-[#2E2E2E]"
+            >
+              <ZoomIn size={13} />
+              <span>{zoomHintLabel}</span>
+            </button>
+          </div>
         </div>
 
         <img

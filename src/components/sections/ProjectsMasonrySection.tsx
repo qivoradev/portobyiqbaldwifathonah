@@ -111,8 +111,8 @@ export function ProjectsMasonrySection() {
   const { lang } = useLanguage();
   const { projectsSection, projects } = getPortfolioData(lang);
 
-  const firstProject = projects[0];
-  const secondProject = projects[1];
+  const leftColumnProjects = projects.filter((_, index) => index % 2 === 0);
+  const rightColumnProjects = projects.filter((_, index) => index % 2 === 1);
 
   return (
     <section
@@ -133,21 +133,34 @@ export function ProjectsMasonrySection() {
         </p>
       </div>
 
-      {/* MadeByShape /work/ Asymmetric 2-Column Staggered Masonry */}
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-14">
-        {/* Left Column: Project 01 Directly at Top */}
-        <div>
-          {firstProject && <ProjectCard project={firstProject} delay={0} />}
+      {/* Mobile Sequential Stack (01 -> 02 -> 03 in exact numerical order) */}
+      <div className="flex flex-col gap-12 lg:hidden">
+        {projects.map((project, idx) => (
+          <ProjectCard key={project.slug} project={project} delay={idx * 0.06} />
+        ))}
+      </div>
+
+      {/* Desktop MadeByShape /work/ Asymmetric 2-Column Staggered Masonry */}
+      <div className="hidden lg:grid lg:grid-cols-2 lg:items-start lg:gap-14">
+        {/* Left Column: Even-indexed Projects (01 at Top, 03 Below) */}
+        <div className="flex flex-col gap-20">
+          {leftColumnProjects.map((project, idx) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              delay={idx * 0.1}
+            />
+          ))}
         </div>
 
-        {/* Right Column: Flush-Left Editorial Intro + Project 02 Below */}
+        {/* Right Column: Flush-Left Editorial Intro + Odd-indexed Projects (02 Below) */}
         <div>
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="hidden lg:block lg:pt-4"
+            className="lg:pt-4"
           >
             <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#0E0E0E] dark:bg-[#D0FB6B]" />
@@ -161,11 +174,15 @@ export function ProjectsMasonrySection() {
             </p>
           </motion.div>
 
-          {secondProject && (
-            <div className="lg:mt-20">
-              <ProjectCard project={secondProject} delay={0.1} />
-            </div>
-          )}
+          <div className="mt-20 flex flex-col gap-20">
+            {rightColumnProjects.map((project, idx) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                delay={0.1 + idx * 0.1}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

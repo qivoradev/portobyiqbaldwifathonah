@@ -79,12 +79,12 @@ export function AboutSection() {
       ? [
           { value: "21,350+", label: "Transaksi Diolah" },
           { value: "238,000+", label: "Catatan Dibersihkan" },
-          { value: "2", label: "Proyek Analisis & BI" },
+          { value: "3", label: "Proyek Analisis & BI" },
         ]
       : [
           { value: "21,350+", label: "Transactions Processed" },
           { value: "238,000+", label: "Records Cleaned" },
-          { value: "2", label: "Analytics & BI Projects" },
+          { value: "3", label: "Analytics & BI Projects" },
         ];
 
   const reveal = (delay = 0) =>

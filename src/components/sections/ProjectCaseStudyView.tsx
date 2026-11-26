@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import {
   getNextProject,
   getPortfolioData,
@@ -66,6 +66,23 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
           <p className="mt-4 max-w-[720px] text-[16px] leading-[1.65] font-normal text-[#6B6B6B] dark:text-[#9E9E9E]">
             {project.impactMetric}
           </p>
+
+          {project.liveDashboardUrl && (
+            <div className="mt-6">
+              <a
+                href={project.liveDashboardUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#0E0E0E] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#242424] dark:bg-[#D0FB6B] dark:text-[#0E0E0E] dark:hover:bg-[#bce855]"
+              >
+                <span>{ui.caseStudyLiveDashboard}</span>
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </a>
+            </div>
+          )}
 
           {/* Horizontal Metadata Strip (4 Columns) */}
           <div className="mt-8 grid grid-cols-2 gap-5 border-y border-black/[0.08] py-5 md:grid-cols-4 dark:border-white/[0.10]">
@@ -137,10 +154,242 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
           category={project.category}
           tags={project.tags}
           zoomHintLabel={ui.caseStudyZoomHint}
+          liveDashboardUrl={project.liveDashboardUrl}
+          liveDashboardLabel={ui.caseStudyLiveDashboard}
         />
 
         {/* Case Study Body Content */}
         <div className="mt-12 space-y-10">
+          {/* CONDITIONAL STRUCTURE C: GLOBAL LAYOFFS ANALYSIS (2020-2026) */}
+          {project.overviewAndQuestions && (
+            <section className="rounded-[22px] border border-black/[0.08] bg-[#F3F3F3] p-6 sm:p-8 dark:border-white/[0.10] dark:bg-[#1A1A1A]">
+              <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
+                01 • {ui.caseStudyOverviewTitle}
+              </p>
+              <h2 className="mt-2 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
+                {ui.caseStudyOverviewTitle}
+              </h2>
+              <p className="mt-3 text-[15.5px] leading-[1.75] font-normal text-[#6B6B6B] sm:text-base dark:text-[#9E9E9E]">
+                {project.overviewAndQuestions.paragraph}
+              </p>
+
+              <div className="mt-6 border-t border-black/[0.08] pt-6 dark:border-white/[0.10]">
+                <h3 className="text-sm font-medium text-[#0E0E0E] dark:text-white">
+                  {ui.caseStudyQuestionsHeading}
+                </h3>
+
+                <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {project.overviewAndQuestions.questions.map((question, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-start gap-3.5 rounded-[16px] border border-black/[0.06] bg-white p-4 dark:border-white/[0.08] dark:bg-[#242424]"
+                    >
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D0FB6B] text-[11px] font-medium text-[#0E0E0E] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <p className="text-[14.5px] leading-[1.6] font-normal text-[#0E0E0E] dark:text-white">
+                        {question}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {project.detailedInsights && project.detailedInsights.length > 0 && (
+            <section>
+              <div className="mb-5">
+                <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
+                  02 • {ui.caseStudyKeyFindings}
+                </p>
+                <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
+                  {ui.caseStudyKeyFindings}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {project.detailedInsights.map((insight, idx) => (
+                  <div
+                    key={insight.title}
+                    className="rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A]"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="inline-flex items-center rounded-full bg-[#D0FB6B] px-2.5 py-0.5 text-xs font-medium text-[#0E0E0E] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="text-[16.5px] font-medium tracking-[-0.015em] text-[#0E0E0E] dark:text-white">
+                        {insight.title}
+                      </h3>
+                    </div>
+
+                    <ul className="mt-4 space-y-2.5">
+                      {insight.bullets.map((bullet, bIdx) => (
+                        <li
+                          key={bIdx}
+                          className="flex items-start gap-2.5 text-[14.5px] leading-[1.68] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]"
+                        >
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0E0E0E] dark:bg-[#D0FB6B]" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {project.topCompaniesTable && project.topCompaniesTable.length > 0 && (
+            <section>
+              <div className="mb-5">
+                <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
+                  03 • {ui.caseStudyTopCompaniesTitle}
+                </p>
+                <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
+                  {ui.caseStudyTopCompaniesTitle}
+                </h2>
+              </div>
+
+              <div className="overflow-hidden rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] dark:border-white/[0.10] dark:bg-[#1A1A1A]">
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[540px] border-collapse text-left">
+                    <thead>
+                      <tr className="border-b border-black/[0.08] bg-[#EAEAEA] text-[11px] font-medium tracking-wider text-[#6B6B6B] uppercase dark:border-white/[0.10] dark:bg-[#242424] dark:text-[#9E9E9E]">
+                        <th className="w-14 px-5 py-3.5">
+                          {ui.caseStudyTopCompaniesCols.rank}
+                        </th>
+                        <th className="px-5 py-3.5">
+                          {ui.caseStudyTopCompaniesCols.company}
+                        </th>
+                        <th className="px-5 py-3.5">
+                          {ui.caseStudyTopCompaniesCols.industry}
+                        </th>
+                        <th className="px-5 py-3.5">
+                          {ui.caseStudyTopCompaniesCols.stage}
+                        </th>
+                        <th className="px-5 py-3.5 text-right">
+                          {ui.caseStudyTopCompaniesCols.totalLaidOff}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-black/[0.06] text-[14.5px] dark:divide-white/[0.08]">
+                      {project.topCompaniesTable.map((row) => (
+                        <tr
+                          key={row.rank}
+                          className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
+                        >
+                          <td className="px-5 py-3.5 text-xs font-medium text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
+                            {row.rank}
+                          </td>
+                          <td className="px-5 py-3.5 font-medium text-[#0E0E0E] dark:text-white">
+                            {row.company}
+                          </td>
+                          <td className="px-5 py-3.5 text-[#6B6B6B] dark:text-[#9E9E9E]">
+                            {row.industry}
+                          </td>
+                          <td className="px-5 py-3.5">
+                            <span className="inline-flex rounded-full bg-white px-2.5 py-0.5 text-xs font-normal text-[#0E0E0E] dark:bg-[#242424] dark:text-white">
+                              {row.stage}
+                            </span>
+                          </td>
+                          <td className="px-5 py-3.5 text-right font-medium text-[#0E0E0E] tabular-nums dark:text-white">
+                            {row.totalLaidOff}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {project.dashboardFeatures && project.dashboardFeatures.length > 0 && (
+            <section className="rounded-[22px] border border-black/[0.08] bg-[#F3F3F3] p-6 sm:p-8 dark:border-white/[0.10] dark:bg-[#1A1A1A]">
+              <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
+                04 • {ui.caseStudyDashboardFeaturesTitle}
+              </p>
+              <h2 className="mt-2 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
+                {ui.caseStudyDashboardFeaturesTitle}
+              </h2>
+
+              <div className="mt-6 divide-y divide-black/[0.08] dark:divide-white/[0.10]">
+                {project.dashboardFeatures.map((feature, idx) => (
+                  <div
+                    key={feature.label}
+                    className="flex flex-col gap-2 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6"
+                  >
+                    <div className="flex shrink-0 items-center gap-2.5 sm:w-[240px]">
+                      <span className="text-xs font-medium text-[#0E0E0E] tabular-nums dark:text-[#D0FB6B]">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="text-[15.5px] font-medium text-[#0E0E0E] dark:text-white">
+                        {feature.label}
+                      </h3>
+                    </div>
+                    <p className="flex-1 text-[15px] leading-[1.7] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
+                      {feature.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {project.workflowStages && project.workflowStages.length > 0 && (
+            <section>
+              <div className="mb-5">
+                <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
+                  05 • {ui.caseStudyWorkflowTitle}
+                </p>
+                <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
+                  {ui.caseStudyWorkflowTitle}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {project.workflowStages.map((stage) => (
+                  <div
+                    key={stage.index}
+                    className="flex flex-col justify-between rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A]"
+                  >
+                    <div>
+                      <span className="inline-flex items-center rounded-full bg-[#D0FB6B] px-3 py-1 text-xs font-medium text-[#0E0E0E] tabular-nums">
+                        {stage.index}
+                      </span>
+                      <h3 className="mt-4 text-base font-medium tracking-[-0.015em] text-[#0E0E0E] dark:text-white">
+                        {stage.title}
+                      </h3>
+                      <p className="mt-2 text-[14.5px] leading-[1.68] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
+                        {stage.detail}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {project.repositoryStructure && (
+            <section>
+              <div className="mb-5">
+                <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
+                  06 • {ui.caseStudyRepoTitle}
+                </p>
+                <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
+                  {ui.caseStudyRepoTitle}
+                </h2>
+              </div>
+
+              <div className="overflow-x-auto rounded-[20px] border border-black/[0.08] bg-[#0E0E0E] p-6 font-mono text-xs leading-[1.85] text-white/90 sm:text-[13px] dark:border-white/[0.10] dark:bg-[#141414]">
+                <pre className="m-0">
+                  <code>{project.repositoryStructure}</code>
+                </pre>
+              </div>
+            </section>
+          )}
+
           {/* CONDITIONAL STRUCTURE A: PIZZA SALES */}
           {project.businessContext && (
             <section className="rounded-[22px] border border-black/[0.08] bg-[#F3F3F3] p-6 sm:p-8 dark:border-white/[0.10] dark:bg-[#1A1A1A]">

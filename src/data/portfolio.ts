@@ -52,6 +52,30 @@ export interface ProjectWhatSoWhatNowWhatItem {
   nowWhat: string;
 }
 
+export interface ProjectOverviewQuestions {
+  paragraph: string;
+  questions: string[];
+}
+
+export interface ProjectDetailedInsight {
+  title: string;
+  bullets: string[];
+}
+
+export interface ProjectTopCompanyRow {
+  rank: number;
+  company: string;
+  industry: string;
+  stage: string;
+  totalLaidOff: string;
+}
+
+export interface ProjectWorkflowStage {
+  index: string;
+  title: string;
+  detail: string;
+}
+
 export interface ProjectCaseStudy {
   slug: string;
   index: string;
@@ -61,6 +85,7 @@ export interface ProjectCaseStudy {
   category: string;
   tags: string[];
   thumbnail: string;
+  liveDashboardUrl?: string;
   impactMetric: string;
   datasetMeta: {
     volume: string;
@@ -69,11 +94,20 @@ export interface ProjectCaseStudy {
     tools: string[];
   };
   kpis: ProjectKpi[];
+  /** Conditional Structure A (e.g. Pizza Sales) */
   businessContext?: string;
   keyFindings?: ProjectFindingItem[];
   recommendations?: ProjectRecommendationItem[];
+  /** Conditional Structure B (e.g. NYC Traffic Safety) */
   parFramework?: ProjectParFramework;
   whatSoWhatNowWhat?: ProjectWhatSoWhatNowWhatItem[];
+  /** Conditional Structure C (e.g. Global Layoffs Analysis 2020–2026) */
+  overviewAndQuestions?: ProjectOverviewQuestions;
+  detailedInsights?: ProjectDetailedInsight[];
+  topCompaniesTable?: ProjectTopCompanyRow[];
+  dashboardFeatures?: ProjectFindingItem[];
+  workflowStages?: ProjectWorkflowStage[];
+  repositoryStructure?: string;
 }
 
 export interface CapabilityItem {
@@ -150,6 +184,7 @@ export interface UiLabels {
   caseStudyRole: string;
   caseStudyTools: string;
   caseStudyZoomHint: string;
+  caseStudyLiveDashboard: string;
   caseStudyBusinessContext: string;
   caseStudyKeyFindings: string;
   caseStudyRecommendations: string;
@@ -168,6 +203,19 @@ export interface UiLabels {
     soWhat: string;
     nowWhat: string;
   };
+  caseStudyOverviewTitle: string;
+  caseStudyQuestionsHeading: string;
+  caseStudyTopCompaniesTitle: string;
+  caseStudyTopCompaniesCols: {
+    rank: string;
+    company: string;
+    industry: string;
+    stage: string;
+    totalLaidOff: string;
+  };
+  caseStudyDashboardFeaturesTitle: string;
+  caseStudyWorkflowTitle: string;
+  caseStudyRepoTitle: string;
   caseStudyNextEyebrow: string;
   caseStudyNextCta: string;
   notFoundTitle: string;
@@ -268,7 +316,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
     },
     navigation: [
       { id: "beranda", label: "Beranda", href: "/#beranda" },
-      { id: "project", label: "Project", href: "/#project", badge: "02" },
+      { id: "project", label: "Project", href: "/#project", badge: "03" },
       { id: "tentang", label: "Tentang", href: "/#tentang" },
       { id: "kontak", label: "Kontak", href: "/#kontak" },
     ],
@@ -282,7 +330,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       stats: [
         { value: "259K+", label: "Data dianalisis" },
         { value: "$817K+", label: "Omzet dianalisis" },
-        { value: "02", label: "Studi kasus penuh" },
+        { value: "03", label: "Studi kasus penuh" },
       ],
       availabilityLabel: "Tersedia untuk kerja",
       availabilityAriaLabel: "Hubungi Iqbal Dwi Fathonah",
@@ -306,12 +354,150 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       eyebrow: "Karya Pilihan",
       headline: "Studi kasus berbasis data nyata.",
       description:
-        "Dua proyek analitik mendalam yang menggabungkan pembersihan data ratusan ribu baris, pemodelan Excel, dan visualisasi Looker Studio untuk menjawab persoalan operasional nyata.",
+        "Tiga proyek analitik end-to-end yang menggabungkan data cleaning SQL, pemodelan Microsoft Excel, dan visualisasi interaktif Google Looker Studio untuk menjawab persoalan bisnis nyata.",
     },
     projects: [
       {
-        slug: "pizza-sales-performance-dashboard",
+        slug: "global-layoffs-analysis-2020-2026",
         index: "01",
+        title: "Global Layoffs Analysis (2020–2026)",
+        shortTitle: "Global Layoffs Analysis",
+        year: "2026",
+        category: "SQL & Business Intelligence",
+        tags: ["SQL", "Looker Studio"],
+        thumbnail: "/images/layoffs-dashboard.jpg",
+        liveDashboardUrl:
+          "https://datastudio.google.com/reporting/9951d45c-28b4-42a9-81f2-cefb0c635cb8",
+        impactMetric:
+          "Proyek analisis data end-to-end—mencakup data cleaning SQL, exploratory data analysis (EDA), hingga dashboard interaktif Google Looker Studio—untuk memetakan tren dan dampak PHK global sepanjang 2020–2026.",
+        datasetMeta: {
+          volume: "947.449 karyawan (2.631 perusahaan)",
+          timeframe: "2020 – 2026",
+          role: "Data Analyst (SQL, EDA & BI)",
+          tools: [
+            "MySQL (DBeaver)",
+            "Excel / Google Sheets",
+            "Google Looker Studio",
+          ],
+        },
+        kpis: [
+          {
+            label: "Total Karyawan PHK",
+            value: "947.449",
+            delta: "Akumulasi karyawan terdampak periode 2020–2026",
+          },
+          {
+            label: "Perusahaan Terdampak",
+            value: "2.631",
+            delta: "Jumlah perusahaan unik yang tercatat melakukan PHK",
+          },
+          {
+            label: "Rata-rata % PHK",
+            value: "39,86%",
+            delta: "Rata-rata proporsi pengurangan karyawan per peristiwa PHK",
+          },
+          {
+            label: "Negara Terdampak",
+            value: "62",
+            delta: "Cakupan negara yang terdampak secara global",
+          },
+        ],
+        overviewAndQuestions: {
+          paragraph:
+            "Sepanjang 2020–2026, pasar tenaga kerja global mengalami tekanan beruntun mulai dari pandemi COVID-19, koreksi pasca-overhiring, hingga restrukturisasi efisiensi di berbagai sektor. Proyek ini mengolah catatan PHK mentah menjadi dataset terstruktur (Clean_Layoffs_Data) dan dashboard interaktif untuk menjawab empat pertanyaan utama:",
+          questions: [
+            "Kapan gelombang PHK global mencapai puncak dan bagaimana pola trennya dari tahun ke tahun?",
+            "Sektor industri mana yang mengalami pemangkasan tenaga kerja terbesar?",
+            "Negara mana yang mendominasi angka PHK secara global?",
+            "Perusahaan dan tahap pendanaan (stage) apa yang menjadi penyumbang PHK terbanyak?",
+          ],
+        },
+        detailedInsights: [
+          {
+            title: "Tiga Fase Gelombang PHK (2020–2026)",
+            bullets: [
+              "Guncangan Awal Pandemi (Awal 2020): Lonjakan awal di kisaran ~25 ribu karyawan per bulan seiring pembatasan aktivitas global, lalu melandai sepanjang 2021.",
+              "Puncak Restrukturisasi Global (Akhir 2022 – Awal 2023): Aktivitas PHK melonjak tajam hingga mendekati ~90 ribu–100 ribu karyawan dalam satu bulan pada awal 2023 dipicu tekanan makroekonomi dan koreksi ekspansi besar-besaran.",
+              "Gelombang Berulang Pascapuncak (2024–2026): Meski turun dari puncak 2023, gelombang PHK tetap muncul secara periodik di kisaran ~10 ribu–35 ribu karyawan per bulan.",
+            ],
+          },
+          {
+            title: "Dominasi Sektor Industri Teratas",
+            bullets: [
+              "Di luar kategori umum/terdiversifikasi (Other, ~117 ribu), pemangkasan tenaga kerja terbesar terkonsentrasi pada sektor Retail (~110 ribu), Hardware (~107 ribu), Consumer (~103 ribu), serta Transportation (~71 ribu) & Finance (~70 ribu). Empat sektor teratas mencakup hampir setengah total PHK global, disusul Food, Healthcare, Infrastructure, dan Travel.",
+            ],
+          },
+          {
+            title: "Konsentrasi Geografis di Amerika Serikat",
+            bullets: [
+              "Amerika Serikat mendominasi dengan 670.039 karyawan terdampak (70,7% dari total PHK global).",
+              "Disusul dengan selisih sangat jauh oleh India (~70 ribu), Jerman (~32 ribu), Inggris (~25 ribu), Belanda (~22 ribu), Swedia (~21 ribu), Kanada (~17 ribu), Israel (~17 ribu), Brasil (~12 ribu), dan Australia (~9 ribu).",
+            ],
+          },
+          {
+            title: "Korporasi Publik (Post-IPO) sebagai Penggerak Utama",
+            bullets: [
+              "Sebanyak 283.490 karyawan—atau 29,9% dari seluruh PHK global—berasal hanya dari 10 perusahaan teratas. Seluruh perusahaan dalam Top 10 berada di tahap Post-IPO, menunjukkan efisiensi korporasi raksasa mendorong lonjakan angka kumulatif, sementara rata-rata 39,86% menggambarkan tingginya porsi pemangkasan pada perusahaan berskala lebih kecil.",
+            ],
+          },
+        ],
+        topCompaniesTable: [
+          { rank: 1, company: "Amazon", industry: "Retail", stage: "Post-IPO", totalLaidOff: "59.810" },
+          { rank: 2, company: "Intel", industry: "Hardware", stage: "Post-IPO", totalLaidOff: "43.167" },
+          { rank: 3, company: "Meta", industry: "Consumer", stage: "Post-IPO", totalLaidOff: "35.700" },
+          { rank: 4, company: "Microsoft", industry: "Other", stage: "Post-IPO", totalLaidOff: "35.355" },
+          { rank: 5, company: "Dell", industry: "Hardware", stage: "Post-IPO", totalLaidOff: "23.650" },
+          { rank: 6, company: "Oracle", industry: "Other", stage: "Post-IPO", totalLaidOff: "22.294" },
+          { rank: 7, company: "Cisco", industry: "Infrastructure", stage: "Post-IPO", totalLaidOff: "18.521" },
+          { rank: 8, company: "Salesforce", industry: "Sales", stage: "Post-IPO", totalLaidOff: "16.744" },
+          { rank: 9, company: "Tesla", industry: "Transportation", stage: "Post-IPO", totalLaidOff: "14.500" },
+          { rank: 10, company: "Google", industry: "Consumer", stage: "Post-IPO", totalLaidOff: "13.749" },
+        ],
+        dashboardFeatures: [
+          {
+            label: "Filter Interaktif",
+            detail:
+              "Kontrol dinamis untuk Rentang Tanggal, Industri (industry), dan Negara (country).",
+          },
+          {
+            label: "Baris KPI (4 Scorecard)",
+            detail:
+              "Total karyawan PHK, jumlah perusahaan terdampak, rata-rata persentase PHK, dan cakupan negara.",
+          },
+          {
+            label: "Tata Letak Visualisasi 2×2",
+            detail:
+              "(1) Diagram Deret Waktu Tren PHK Bulanan (2020–2026) berbasis agregasi Year Month; (2) Diagram Batang Horizontal Top 10 Industri Terdampak PHK lengkap label data; (3) Diagram Batang Horizontal Top 10 Negara dengan PHK Tertinggi; (4) Tabel Peringkat Top 10 Perusahaan Terdampak PHK beserta industri & tahap pendanaan.",
+          },
+        ],
+        workflowStages: [
+          {
+            index: "01",
+            title: "Data Cleaning (SQL – MySQL / DBeaver)",
+            detail:
+              "Menghapus duplikat dengan window function (ROW_NUMBER()), menstandarisasi teks (trimming spasi, penyeragaman nama industri & negara), konversi format tanggal ke tipe DATE, dan penanganan nilai kosong (NULL / blank) pada kolom metrik utama.",
+          },
+          {
+            index: "02",
+            title: "Validasi Dataset (Microsoft Excel / Google Sheets)",
+            detail:
+              "Memastikan konsistensi tipe kolom numerik (total_laid_off, percentage_laid_off) dan kelengkapan dataset bersih (Clean_Layoffs_Data) sebelum dihubungkan ke Looker Studio.",
+          },
+          {
+            index: "03",
+            title: "Visualisasi & Storytelling (Google Looker Studio)",
+            detail:
+              "Kanvas abu-abu muda (#F5F5F5), kartu putih (#FFFFFF) berbatas tipis, label angka langsung, serta penghapusan kategori gabungan Lainnya agar peringkat Top 10 terbaca akurat.",
+          },
+        ],
+        repositoryStructure: `├── sql/
+│   └── layoffs_cleaning_eda.sql       # Skrip SQL analisis & eksplorasi data
+├── Clean_Layoffs_Data.csv             # Dataset bersih siap analisis
+└── README.md                          # Dokumentasi proyek`,
+      },
+      {
+        slug: "pizza-sales-performance-dashboard",
+        index: "02",
         title: "Pizza Sales Performance & Operational Analytics Dashboard",
         shortTitle: "Pizza Sales Performance",
         year: "2026",
@@ -387,7 +573,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       },
       {
         slug: "nyc-traffic-safety-analysis",
-        index: "02",
+        index: "03",
         title: "NYC Traffic Safety Analysis",
         shortTitle: "NYC Traffic Safety Analysis",
         year: "2026",
@@ -593,6 +779,10 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       exploreLinks: [
         { label: "Project", href: "/#project", isNew: true },
         {
+          label: "Global Layoffs SQL & BI",
+          href: "/projects/global-layoffs-analysis-2020-2026",
+        },
+        {
           label: "Pizza Sales BI",
           href: "/projects/pizza-sales-performance-dashboard",
         },
@@ -602,8 +792,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         },
       ],
       socials: sharedSocials,
-      copyright:
-        "© 2026 Iqbal Dwi Fathonah. Hak cipta dilindungi.",
+      copyright: "© 2026 Iqbal Dwi Fathonah. Hak cipta dilindungi.",
     },
     ui: {
       navMenuTitle: "• Navigasi",
@@ -638,6 +827,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       caseStudyRole: "PERAN",
       caseStudyTools: "TOOLS",
       caseStudyZoomHint: "Perbesar Dashboard",
+      caseStudyLiveDashboard: "Buka Live Dashboard",
       caseStudyBusinessContext: "Latar Belakang Bisnis",
       caseStudyKeyFindings: "Temuan Utama",
       caseStudyRecommendations: "Rekomendasi Strategis",
@@ -658,6 +848,19 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         soWhat: "So What (Makna)",
         nowWhat: "Now What (Aksi)",
       },
+      caseStudyOverviewTitle: "Ringkasan Proyek & Pertanyaan Utama",
+      caseStudyQuestionsHeading: "Empat Pertanyaan Utama Analisis",
+      caseStudyTopCompaniesTitle: "Top 10 Perusahaan Terdampak PHK",
+      caseStudyTopCompaniesCols: {
+        rank: "#",
+        company: "Perusahaan",
+        industry: "Industri",
+        stage: "Tahap (Stage)",
+        totalLaidOff: "Total Karyawan PHK",
+      },
+      caseStudyDashboardFeaturesTitle: "Fitur Dashboard (Looker Studio)",
+      caseStudyWorkflowTitle: "Alur Kerja & Metodologi",
+      caseStudyRepoTitle: "Struktur Repositori",
       caseStudyNextEyebrow: "• Studi Kasus Lainnya",
       caseStudyNextCta: "Buka Studi Kasus",
       notFoundTitle: "Halaman atau studi kasus tidak ditemukan.",
@@ -675,7 +878,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
     },
     navigation: [
       { id: "beranda", label: "Home", href: "/#beranda" },
-      { id: "project", label: "Projects", href: "/#project", badge: "02" },
+      { id: "project", label: "Projects", href: "/#project", badge: "03" },
       { id: "tentang", label: "About", href: "/#tentang" },
       { id: "kontak", label: "Contact", href: "/#kontak" },
     ],
@@ -689,7 +892,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       stats: [
         { value: "259K+", label: "Records analyzed" },
         { value: "$817K+", label: "Revenue analyzed" },
-        { value: "02", label: "Full case studies" },
+        { value: "03", label: "Full case studies" },
       ],
       availabilityLabel: "Available for work",
       availabilityAriaLabel: "Contact Iqbal Dwi Fathonah",
@@ -713,12 +916,150 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       eyebrow: "Selected Work",
       headline: "Real-world data case studies.",
       description:
-        "Two end-to-end analytical projects combining large-scale data cleaning, Excel data modeling, and Looker Studio BI reporting to answer real operational questions.",
+        "Three end-to-end analytical projects combining SQL data cleaning, Microsoft Excel modeling, and interactive Google Looker Studio BI reporting to answer real business questions.",
     },
     projects: [
       {
-        slug: "pizza-sales-performance-dashboard",
+        slug: "global-layoffs-analysis-2020-2026",
         index: "01",
+        title: "Global Layoffs Analysis (2020–2026)",
+        shortTitle: "Global Layoffs Analysis",
+        year: "2026",
+        category: "SQL & Business Intelligence",
+        tags: ["SQL", "Looker Studio"],
+        thumbnail: "/images/layoffs-dashboard.jpg",
+        liveDashboardUrl:
+          "https://datastudio.google.com/reporting/9951d45c-28b4-42a9-81f2-cefb0c635cb8",
+        impactMetric:
+          "End-to-end data analytics project—covering SQL data cleaning, exploratory data analysis (EDA), and an interactive Google Looker Studio dashboard—mapping global layoff trends and workforce impact across 2020–2026.",
+        datasetMeta: {
+          volume: "947,449 employees (2,631 companies)",
+          timeframe: "2020 – 2026",
+          role: "Data Analyst (SQL, EDA & BI)",
+          tools: [
+            "MySQL (DBeaver)",
+            "Excel / Google Sheets",
+            "Google Looker Studio",
+          ],
+        },
+        kpis: [
+          {
+            label: "Total Laid Off",
+            value: "947,449",
+            delta: "Cumulative affected employees across 2020–2026",
+          },
+          {
+            label: "Companies Affected",
+            value: "2,631",
+            delta: "Unique companies recorded with workforce reductions",
+          },
+          {
+            label: "Avg. Layoff %",
+            value: "39.86%",
+            delta: "Average workforce reduction proportion per layoff event",
+          },
+          {
+            label: "Countries Affected",
+            value: "62",
+            delta: "Global geographic footprint of recorded layoffs",
+          },
+        ],
+        overviewAndQuestions: {
+          paragraph:
+            "Between 2020 and 2026, the global labor market experienced successive waves of disruption—from the COVID-19 pandemic shock and post-overhiring corrections to efficiency-driven corporate restructuring across industries. This project transforms raw layoff records into a structured analytical dataset (Clean_Layoffs_Data) and an interactive BI dashboard to answer four core questions:",
+          questions: [
+            "When did global layoff waves peak, and how did the trend evolve year over year?",
+            "Which industry sectors experienced the largest workforce reductions?",
+            "Which countries accounted for the highest volume of layoffs globally?",
+            "Which companies and funding stages contributed the most to cumulative layoffs?",
+          ],
+        },
+        detailedInsights: [
+          {
+            title: "Three Waves of Global Layoffs (2020–2026)",
+            bullets: [
+              "Early Pandemic Shock (Early 2020): An initial surge of ~25k affected employees per month as global lockdowns hit, followed by a calm recovery period throughout 2021.",
+              "Global Restructuring Peak (Late 2022 – Early 2023): Layoff activity spiked dramatically to nearly ~90k–100k employees in a single month in early 2023, driven by macroeconomic tightening and post-expansion corrections.",
+              "Post-Peak Recurring Waves (2024–2026): While down from the 2023 peak, periodic layoff waves persisted in the ~10k–35k employees/month range.",
+            ],
+          },
+          {
+            title: "Dominance of Top Industry Sectors",
+            bullets: [
+              "Beyond diversified/general categories (Other, ~117k), the largest workforce cuts were concentrated in Retail (~110k), Hardware (~107k), Consumer (~103k), as well as Transportation (~71k) and Finance (~70k). The top four sectors account for nearly half of all global layoffs, followed by Food, Healthcare, Infrastructure, and Travel.",
+            ],
+          },
+          {
+            title: "Geographic Concentration in the United States",
+            bullets: [
+              "The United States dominated with 670,039 affected employees (70.7% of total global layoffs).",
+              "Followed at a wide distance by India (~70k), Germany (~32k), the United Kingdom (~25k), the Netherlands (~22k), Sweden (~21k), Canada (~17k), Israel (~17k), Brazil (~12k), and Australia (~9k).",
+            ],
+          },
+          {
+            title: "Public Corporations (Post-IPO) as Primary Drivers",
+            bullets: [
+              "A total of 283,490 affected employees—or 29.9% of all global layoffs—came from just the top 10 companies. Every company in the Top 10 is at the Post-IPO stage, demonstrating that enterprise efficiency drives cumulative headcount totals, while the 39.86% average layoff rate highlights severe proportional cuts among smaller firms.",
+            ],
+          },
+        ],
+        topCompaniesTable: [
+          { rank: 1, company: "Amazon", industry: "Retail", stage: "Post-IPO", totalLaidOff: "59,810" },
+          { rank: 2, company: "Intel", industry: "Hardware", stage: "Post-IPO", totalLaidOff: "43,167" },
+          { rank: 3, company: "Meta", industry: "Consumer", stage: "Post-IPO", totalLaidOff: "35,700" },
+          { rank: 4, company: "Microsoft", industry: "Other", stage: "Post-IPO", totalLaidOff: "35,355" },
+          { rank: 5, company: "Dell", industry: "Hardware", stage: "Post-IPO", totalLaidOff: "23,650" },
+          { rank: 6, company: "Oracle", industry: "Other", stage: "Post-IPO", totalLaidOff: "22,294" },
+          { rank: 7, company: "Cisco", industry: "Infrastructure", stage: "Post-IPO", totalLaidOff: "18,521" },
+          { rank: 8, company: "Salesforce", industry: "Sales", stage: "Post-IPO", totalLaidOff: "16,744" },
+          { rank: 9, company: "Tesla", industry: "Transportation", stage: "Post-IPO", totalLaidOff: "14,500" },
+          { rank: 10, company: "Google", industry: "Consumer", stage: "Post-IPO", totalLaidOff: "13,749" },
+        ],
+        dashboardFeatures: [
+          {
+            label: "Interactive Filter Controls",
+            detail:
+              "Dynamic filtering across Date Range, Industry (industry), and Country (country).",
+          },
+          {
+            label: "KPI Scorecard Row (4 Metrics)",
+            detail:
+              "Total laid-off employees, affected companies count, average layoff percentage, and country coverage.",
+          },
+          {
+            label: "2×2 Analytical Visual Grid",
+            detail:
+              "(1) Monthly Layoff Trend Time-Series Chart (2020–2026) aggregated by Year Month; (2) Top 10 Industries Horizontal Bar Chart with direct data labels; (3) Top 10 Countries Horizontal Bar Chart; (4) Top 10 Companies Ranking Table with industry & funding stage breakdown.",
+          },
+        ],
+        workflowStages: [
+          {
+            index: "01",
+            title: "Data Cleaning (SQL – MySQL / DBeaver)",
+            detail:
+              "Removed duplicate records using window functions (ROW_NUMBER()), standardized text strings (whitespace trimming, unified industry & country labels), converted raw date strings to DATE type, and handled NULL/blank values across core metric columns.",
+          },
+          {
+            index: "02",
+            title: "Dataset Validation (Microsoft Excel / Google Sheets)",
+            detail:
+              "Verified numeric column consistency (total_laid_off, percentage_laid_off) and schema completeness on the final dataset (Clean_Layoffs_Data) prior to BI ingestion.",
+          },
+          {
+            index: "03",
+            title: "Visualization & Storytelling (Google Looker Studio)",
+            detail:
+              "Designed on a soft gray canvas (#F5F5F5) with crisp white cards (#FFFFFF), direct data labels, and ungrouped Top 10 rankings for immediate executive readability.",
+          },
+        ],
+        repositoryStructure: `├── sql/
+│   └── layoffs_cleaning_eda.sql       # SQL data cleaning & EDA script
+├── Clean_Layoffs_Data.csv             # Analysis-ready cleaned dataset
+└── README.md                          # Project documentation`,
+      },
+      {
+        slug: "pizza-sales-performance-dashboard",
+        index: "02",
         title: "Pizza Sales Performance & Operational Analytics Dashboard",
         shortTitle: "Pizza Sales Performance",
         year: "2026",
@@ -794,7 +1135,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       },
       {
         slug: "nyc-traffic-safety-analysis",
-        index: "02",
+        index: "03",
         title: "NYC Traffic Safety Analysis",
         shortTitle: "NYC Traffic Safety Analysis",
         year: "2026",
@@ -1001,6 +1342,10 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       exploreLinks: [
         { label: "Projects", href: "/#project", isNew: true },
         {
+          label: "Global Layoffs SQL & BI",
+          href: "/projects/global-layoffs-analysis-2020-2026",
+        },
+        {
           label: "Pizza Sales BI",
           href: "/projects/pizza-sales-performance-dashboard",
         },
@@ -1010,8 +1355,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         },
       ],
       socials: sharedSocials,
-      copyright:
-        "© 2026 Iqbal Dwi Fathonah. All rights reserved.",
+      copyright: "© 2026 Iqbal Dwi Fathonah. All rights reserved.",
     },
     ui: {
       navMenuTitle: "• Navigation",
@@ -1046,6 +1390,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       caseStudyRole: "ROLE",
       caseStudyTools: "TOOLS",
       caseStudyZoomHint: "Enlarge Dashboard",
+      caseStudyLiveDashboard: "Open Live Dashboard",
       caseStudyBusinessContext: "Business Context",
       caseStudyKeyFindings: "Key Findings",
       caseStudyRecommendations: "Strategic Recommendations",
@@ -1066,6 +1411,19 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         soWhat: "So What (Meaning)",
         nowWhat: "Now What (Action)",
       },
+      caseStudyOverviewTitle: "Project Overview & Key Questions",
+      caseStudyQuestionsHeading: "Four Core Analytical Questions",
+      caseStudyTopCompaniesTitle: "Top 10 Companies Affected by Layoffs",
+      caseStudyTopCompaniesCols: {
+        rank: "#",
+        company: "Company",
+        industry: "Industry",
+        stage: "Funding Stage",
+        totalLaidOff: "Total Laid Off",
+      },
+      caseStudyDashboardFeaturesTitle: "Dashboard Features (Looker Studio)",
+      caseStudyWorkflowTitle: "Workflow & Methodology",
+      caseStudyRepoTitle: "Repository Structure",
       caseStudyNextEyebrow: "• Other Case Study",
       caseStudyNextCta: "Open Case Study",
       notFoundTitle: "Page or case study not found.",
