@@ -16,7 +16,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "iqbaldf. — Iqbal Dwi Fathonah | Fresh Graduate Data Analyst",
+  title: "portobyiqbaldwifathonah",
   description:
     "Portofolio editorial Iqbal Dwi Fathonah (iqbaldf.): studi kasus SQL, Microsoft Excel, dan Google Looker Studio untuk analisis bisnis & operasional.",
 };
