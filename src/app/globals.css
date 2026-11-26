@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light Mode — MadeByShape Pure Neutral Palette */
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F3F3F3;
+  --bg-surface-hover: #EAEAEA;
+  --bg-elevated: #F3F3F3;
+
+  --ink-primary: #0E0E0E;
+  --ink-secondary: #6B6B6B;
+  --ink-muted: #6B6B6B;
+
+  --border-subtle: rgba(14, 14, 14, 0.08);
+  --border-light: rgba(14, 14, 14, 0.08);
+  --nav-glass: rgba(255, 255, 255, 0.75);
+
+  /* Single Signature Accent (Electric Lime) */
+  --accent: #D0FB6B;
+  --accent-pill: #D0FB6B;
+  --accent-primary: #D0FB6B;
+  --accent-ink: #0E0E0E;
+}
+
+.dark {
+  /* Dark Mode — Neutral Obsidian Studio */
+  --bg-canvas: #0E0E0E;
+  --bg-surface: #1A1A1A;
+  --bg-surface-hover: #242424;
+  --bg-elevated: #242424;
+
+  --ink-primary: #FFFFFF;
+  --ink-secondary: #9E9E9E;
+  --ink-muted: #9E9E9E;
+
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-light: rgba(255, 255, 255, 0.10);
+  --nav-glass: rgba(20, 20, 20, 0.80);
+
+  /* Single Signature Accent (Electric Lime) */
+  --accent: #D0FB6B;
+  --accent-pill: #D0FB6B;
+  --accent-primary: #D0FB6B;
+  --accent-ink: #0E0E0E;
+}
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-elevated: var(--bg-elevated);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-border-subtle: var(--border-subtle);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  min-height: 100dvh;
+  transition: background-color 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Editorial Typography Utilities */
+.editorial-indent {
+  text-indent: 0;
+}
+
+@media (min-width: 1024px) {
+  .editorial-indent {
+    text-indent: 18%;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbar for clean horizontal strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus Accessibility Guardrail */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+.dark a:focus-visible,
+.dark button:focus-visible {
+  outline-color: var(--accent);
+}
+
+/* Lenis Recommended Base */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}

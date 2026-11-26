@@ -1,0 +1,24 @@
+IQBAL DWI FATHONAH (iqbaldf.) — FRESH GRADUATE DATA ANALYST
+Yogyakarta, Indonesia (Open to Remote / Relocation)
+Email: iqbalfathonah10@gmail.com
+
+RINGKASAN
+Halo, saya Iqbal Dwi Fathonah, fresh graduate S1 Teknologi Informasi Universitas Muhammadiyah Yogyakarta (2026) yang berdedikasi mengolah data mentah menjadi insight bisnis yang rapi dan terukur. Saya berfokus sebagai Data Analyst menggunakan SQL, Excel, dan Looker Studio untuk mendukung keputusan operasional.
+
+KEAHLIAN UTAMA
+- Query & Database: SQL (MySQL, DBeaver, CTEs, Data Cleaning)
+- Spreadsheet & Modeling: Microsoft Excel (PivotTable, PivotChart, Data Modeling)
+- Business Intelligence: Google Looker Studio (Interactive Dashboards & KPI Reporting)
+
+PROYEK PILIHAN
+1. Pizza Sales Performance & Operational Analytics Dashboard (Excel, Looker Studio)
+   - Evaluasi penjualan tahunan ($817.860,05 dari 21.350 transaksi / 49.574 pizza terjual, AOV $38,31), pola jam sibuk operasional, distribusi kategori menu, dan Top 5 SKU.
+2. NYC Traffic Safety Analysis (Excel)
+   - Analisis 238.421 catatan kecelakaan lalu lintas NYC (2021–2023), 116.227 korban luka, 268 korban meninggal (rasio cedera 48,7%) berbasis kerangka PAR dan What–So What–Now What.
+
+PENDIDIKAN
+S1 Teknologi Informasi — Universitas Muhammadiyah Yogyakarta (Sep 2022 – 2026) | Lulus 2026
+
+SERTIFIKASI
+1. Information Technology Specialist in Artificial Intelligence — Certiport (18 Jun 2026, Berlaku hingga 2031) | Kode Verifikasi: hd9z-4wLu (verify.certiport.com)
+2. Certified Web Developer (CWDev) — BNSP / LSP Informatika (17 Mar 2026, Berlaku hingga 2029) | No. Reg: TIK.317.00540 2026
