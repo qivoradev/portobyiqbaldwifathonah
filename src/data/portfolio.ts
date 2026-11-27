@@ -367,7 +367,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
           },
         ],
         workflowSummary: {
-          githubCtaLabel: "Lihat Detail Lengkap & Skrip SQL di GitHub",
+          githubCtaLabel: "Lihat Detail di GitHub",
           items: [
             {
               label: "SQL (MySQL / DBeaver):",
@@ -396,6 +396,8 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         category: "Business Intelligence",
         tags: ["Excel", "Looker Studio"],
         thumbnail: "/images/pizza-dashboard.png",
+        liveDashboardUrl:
+          "https://datastudio.google.com/reporting/81574dad-5d2d-4a15-aafb-eefb54548a3e",
         githubUrl:
           "https://github.com/qivoradev/pizza-sales-performance-dashboard",
         impactMetric:
@@ -468,7 +470,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
           },
         ],
         workflowSummary: {
-          githubCtaLabel: "Lihat Detail Lengkap & Berkas di GitHub",
+          githubCtaLabel: "Lihat Detail di GitHub",
           items: [
             {
               label: "Data Cleaning (Excel):",
@@ -569,7 +571,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
           },
         ],
         workflowSummary: {
-          githubCtaLabel: "Lihat Detail Lengkap & Workbook di GitHub",
+          githubCtaLabel: "Lihat Detail di GitHub",
           items: [
             {
               label: "Data Cleaning (Excel):",
@@ -908,7 +910,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
           },
         ],
         workflowSummary: {
-          githubCtaLabel: "View Full Details & SQL Scripts on GitHub",
+          githubCtaLabel: "View Details on GitHub",
           items: [
             {
               label: "SQL (MySQL / DBeaver):",
@@ -937,6 +939,8 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         category: "Business Intelligence",
         tags: ["Excel", "Looker Studio"],
         thumbnail: "/images/pizza-dashboard.png",
+        liveDashboardUrl:
+          "https://datastudio.google.com/reporting/81574dad-5d2d-4a15-aafb-eefb54548a3e",
         githubUrl:
           "https://github.com/qivoradev/pizza-sales-performance-dashboard",
         impactMetric:
@@ -1009,7 +1013,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
           },
         ],
         workflowSummary: {
-          githubCtaLabel: "View Full Details & Files on GitHub",
+          githubCtaLabel: "View Details on GitHub",
           items: [
             {
               label: "Data Cleaning (Excel):",
@@ -1110,7 +1114,7 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
           },
         ],
         workflowSummary: {
-          githubCtaLabel: "View Full Details & Workbook on GitHub",
+          githubCtaLabel: "View Details on GitHub",
           items: [
             {
               label: "Data Cleaning (Excel):",

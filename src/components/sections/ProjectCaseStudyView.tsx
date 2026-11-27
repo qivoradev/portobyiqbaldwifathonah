@@ -80,38 +80,20 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
             {project.impactMetric}
           </p>
 
-          {(project.liveDashboardUrl || project.githubUrl) && (
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              {project.liveDashboardUrl && (
-                <a
-                  href={project.liveDashboardUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#0E0E0E] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#242424] dark:bg-[#D0FB6B] dark:text-[#0E0E0E] dark:hover:bg-[#bce855]"
-                >
-                  <span>{ui.caseStudyLiveDashboard}</span>
-                  <ArrowUpRight
-                    size={15}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </a>
-              )}
-
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-[#F3F3F3] px-4.5 py-2.5 text-xs font-medium text-[#0E0E0E] transition-colors hover:bg-[#EAEAEA] dark:border-white/[0.10] dark:bg-[#1A1A1A] dark:text-white dark:hover:bg-[#242424]"
-                >
-                  <GithubSmallIcon />
-                  <span>{ui.caseStudyViewGithub}</span>
-                  <ArrowUpRight
-                    size={14}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </a>
-              )}
+          {project.liveDashboardUrl && (
+            <div className="mt-6">
+              <a
+                href={project.liveDashboardUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#D0FB6B] px-5 py-2.5 text-xs font-medium text-[#0E0E0E] transition-colors hover:bg-[#bce855]"
+              >
+                <span>{ui.caseStudyLiveDashboard}</span>
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </a>
             </div>
           )}
 
