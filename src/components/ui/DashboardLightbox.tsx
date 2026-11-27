@@ -37,8 +37,8 @@ export function DashboardLightbox({
 
   return (
     <>
-      <div className="mt-8 rounded-[24px] border border-black/[0.08] bg-[#F3F3F3] p-4 sm:p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A]">
-        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3 px-1">
+      <div className="mt-8 overflow-hidden rounded-[24px] border border-black/[0.06] bg-[#F3F3F3] dark:border-white/[0.08] dark:bg-[#161619]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] px-5 py-3.5 sm:px-6 dark:border-white/[0.08]">
           <div className="flex items-center gap-2 text-xs font-medium text-[#0E0E0E] dark:text-white">
             <span className="h-2 w-2 rounded-full bg-[#0E0E0E] dark:bg-[#D0FB6B]" />
             <span>{title}</span>
@@ -71,16 +71,23 @@ export function DashboardLightbox({
           </div>
         </div>
 
-        <img
-          src={src}
-          alt={title}
-          data-cursor={open ? undefined : "zoom"}
-          onClick={() => {
-            setZoomed(false);
-            setOpen(true);
-          }}
-          className="h-auto w-full cursor-zoom-in rounded-[14px] bg-white object-contain shadow-sm"
-        />
+        <div className="flex items-center justify-center px-4 py-6 sm:px-8 sm:py-10 md:px-12 md:py-12">
+          <div
+            data-cursor={open ? undefined : "zoom"}
+            onClick={() => {
+              setZoomed(false);
+              setOpen(true);
+            }}
+            className="mx-auto w-full max-w-[820px] cursor-zoom-in overflow-hidden rounded-[14px] bg-white shadow-[0_16px_44px_rgba(0,0,0,0.10)] dark:shadow-[0_24px_56px_rgba(0,0,0,0.45)]"
+          >
+            <img
+              src={src}
+              alt={title}
+              decoding="async"
+              className="block h-auto max-h-[540px] w-full object-contain"
+            />
+          </div>
+        </div>
       </div>
 
       {/* Lightbox Modal */}
@@ -147,18 +154,19 @@ export function DashboardLightbox({
               </div>
 
               <div
-                className={`flex flex-1 items-center justify-center bg-[#F3F3F3] p-6 md:p-8 dark:bg-[#0E0E0E] ${
+                className={`flex flex-1 items-center justify-center bg-[#F3F3F3] p-4 sm:p-6 md:p-8 dark:bg-[#0E0E0E] ${
                   zoomed ? "overflow-auto" : "overflow-hidden"
                 }`}
               >
                 <img
                   src={src}
                   alt={title}
+                  decoding="async"
                   onClick={() => setZoomed((prev) => !prev)}
-                  className={`rounded-[10px] bg-white object-contain shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`h-auto max-h-[86vh] w-auto max-w-[92vw] rounded-[10px] bg-white object-contain shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     zoomed
-                      ? "max-h-[72vh] max-w-full origin-center scale-[1.5] cursor-zoom-out"
-                      : "h-auto max-h-[72vh] w-auto max-w-full scale-100 cursor-zoom-in"
+                      ? "origin-center scale-[1.35] cursor-zoom-out"
+                      : "scale-100 cursor-zoom-in"
                   }`}
                 />
               </div>
