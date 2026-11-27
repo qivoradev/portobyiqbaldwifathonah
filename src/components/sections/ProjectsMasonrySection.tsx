@@ -25,9 +25,11 @@ function ConcaveFillet({ className }: { className: string }) {
 function ProjectCard({
   project,
   delay = 0,
+  mobileCtaLabel,
 }: {
   project: ProjectCaseStudy;
   delay?: number;
+  mobileCtaLabel: string;
 }) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -37,6 +39,7 @@ function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65, delay, ease: EASE }}
+      className="mb-10 border-b border-black/[0.08] pb-10 last:mb-0 last:border-b-0 last:pb-0 lg:mb-0 lg:border-b-0 lg:pb-0 dark:border-white/[0.10]"
     >
       <Link
         href={`/projects/${project.slug}`}
@@ -73,7 +76,7 @@ function ProjectCard({
         </div>
 
         {/* 2. Minimalist MadeByShape Bottom Typography Directly on Canvas */}
-        <div className="mt-4 px-0.5">
+        <div className="mt-3.5 px-0.5 lg:mt-4">
           <div className="flex items-center text-[13px] font-normal text-[#0E0E0E] tabular-nums dark:text-[#A3A3A3]">
             <span>{project.year}</span>
             <span className="mx-2 align-middle text-[9px]">●</span>
@@ -81,7 +84,7 @@ function ProjectCard({
           </div>
 
           {/* Mobile-Only Neutral Tag Pills */}
-          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 md:hidden">
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 md:hidden">
             {project.tags.map((tag) => (
               <span
                 key={tag}
@@ -93,13 +96,19 @@ function ProjectCard({
           </div>
 
           {/* Project Title */}
-          <h3 className="mt-1.5 text-[24px] leading-[1.2] font-normal tracking-[-0.025em] text-[#0E0E0E] sm:text-[28px] dark:text-white">
+          <h3 className="mt-2 text-[24px] leading-[1.2] font-normal tracking-[-0.025em] text-[#0E0E0E] sm:text-[28px] lg:mt-1.5 dark:text-white">
             {project.title}
           </h3>
 
-          <p className="mt-2 max-w-[540px] text-[14.5px] leading-[1.55] font-normal text-[#6B6B6B] dark:text-[#9E9E9E]">
+          <p className="mt-1.5 max-w-[540px] text-[14.5px] leading-[1.55] font-normal text-[#6B6B6B] lg:mt-2 dark:text-[#9E9E9E]">
             {project.impactMetric}
           </p>
+
+          {/* Mobile-Only Closing Case Study Link */}
+          <span className="mt-3.5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#0E0E0E] lg:hidden dark:text-[#D0FB6B]">
+            <span>{mobileCtaLabel}</span>
+            <span aria-hidden="true">↗</span>
+          </span>
         </div>
       </Link>
     </motion.article>
@@ -110,6 +119,8 @@ export function ProjectsMasonrySection() {
   const prefersReducedMotion = useReducedMotion();
   const { lang } = useLanguage();
   const { projectsSection, projects } = getPortfolioData(lang);
+  const mobileCtaLabel =
+    lang === "id" ? "Lihat Studi Kasus" : "View Case Study";
 
   const leftColumnProjects = projects.filter((_, index) => index % 2 === 0);
   const rightColumnProjects = projects.filter((_, index) => index % 2 === 1);
@@ -134,9 +145,14 @@ export function ProjectsMasonrySection() {
       </div>
 
       {/* Mobile Sequential Stack (01 -> 02 -> 03 in exact numerical order) */}
-      <div className="flex flex-col gap-12 lg:hidden">
+      <div className="flex flex-col lg:hidden">
         {projects.map((project, idx) => (
-          <ProjectCard key={project.slug} project={project} delay={idx * 0.06} />
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            delay={idx * 0.06}
+            mobileCtaLabel={mobileCtaLabel}
+          />
         ))}
       </div>
 
@@ -149,6 +165,7 @@ export function ProjectsMasonrySection() {
               key={project.slug}
               project={project}
               delay={idx * 0.1}
+              mobileCtaLabel={mobileCtaLabel}
             />
           ))}
         </div>
@@ -180,6 +197,7 @@ export function ProjectsMasonrySection() {
                 key={project.slug}
                 project={project}
                 delay={0.1 + idx * 0.1}
+                mobileCtaLabel={mobileCtaLabel}
               />
             ))}
           </div>

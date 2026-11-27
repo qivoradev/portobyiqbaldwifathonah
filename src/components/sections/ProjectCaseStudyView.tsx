@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import {
   getNextProject,
   getPortfolioData,
@@ -171,24 +171,24 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
           liveDashboardLabel={ui.caseStudyLiveDashboard}
         />
 
-        {/* Unified Case Study Body Content */}
-        <div className="mt-12 space-y-10">
+        {/* Unified Case Study Body Content (Editorial Open Layout with Hairline Dividers) */}
+        <div className="mt-12 space-y-14">
           {/* 01 • Project Overview */}
-          <section className="rounded-[22px] border border-black/[0.08] bg-[#F3F3F3] p-6 sm:p-8 dark:border-white/[0.10] dark:bg-[#1A1A1A]">
+          <section className="border-t border-black/[0.08] pt-10 md:pt-12 dark:border-white/[0.10]">
             <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
               01 • {ui.caseStudyOverviewTitle}
             </p>
             <h2 className="mt-2 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
               {ui.caseStudyOverviewTitle}
             </h2>
-            <p className="mt-3 text-[15.5px] leading-[1.75] font-normal text-[#6B6B6B] tabular-nums sm:text-base dark:text-[#9E9E9E]">
+            <p className="mt-4 max-w-[780px] text-[15.5px] leading-[1.75] font-normal text-[#3F3F46] tabular-nums md:text-[17px] dark:text-[#D4D4D8]">
               {project.overview}
             </p>
           </section>
 
           {/* 02 • Key Insights */}
           <section>
-            <div className="mb-5">
+            <div>
               <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
                 02 • {ui.caseStudyKeyFindings}
               </p>
@@ -198,7 +198,7 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
             </div>
 
             <div
-              className={`grid grid-cols-1 gap-4 ${
+              className={`mt-6 grid grid-cols-1 gap-y-7 md:gap-x-10 md:gap-y-9 ${
                 project.keyInsights.length === 4
                   ? "md:grid-cols-2"
                   : "md:grid-cols-3"
@@ -207,22 +207,17 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
               {project.keyInsights.map((insight, idx) => (
                 <div
                   key={insight.label}
-                  className="flex flex-col justify-between rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A]"
+                  className="border-t border-black/[0.10] pt-5 dark:border-white/[0.12]"
                 >
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex items-center rounded-full bg-[#D0FB6B] px-2.5 py-0.5 text-xs font-medium text-[#0E0E0E] tabular-nums">
-                        0{idx + 1}
-                      </span>
-                      <h3 className="text-[16px] font-medium tracking-[-0.015em] text-[#0E0E0E] dark:text-white">
-                        {insight.label}
-                      </h3>
-                    </div>
-
-                    <p className="mt-3.5 text-[14.5px] leading-[1.68] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
-                      {insight.detail}
-                    </p>
-                  </div>
+                  <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#6B6B6B] tabular-nums dark:text-[#D0FB6B]">
+                    0{idx + 1}
+                  </p>
+                  <h3 className="mt-2 text-[17px] font-medium tracking-[-0.02em] text-[#0E0E0E] md:text-[18px] dark:text-white">
+                    {insight.label}
+                  </h3>
+                  <p className="mt-2 text-[14.5px] leading-[1.65] font-normal text-[#52525B] tabular-nums dark:text-[#A1A1AA]">
+                    {insight.detail}
+                  </p>
                 </div>
               ))}
             </div>
@@ -231,7 +226,7 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
           {/* 03 • Strategic Recommendations (Rendered when recommendations exist) */}
           {project.recommendations && project.recommendations.length > 0 && (
             <section>
-              <div className="mb-5">
+              <div>
                 <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
                   03 • {ui.caseStudyRecommendations}
                 </p>
@@ -240,34 +235,21 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-y-7 md:grid-cols-3 md:gap-x-8">
                 {project.recommendations.map((rec) => (
                   <div
                     key={rec.index}
-                    className="flex flex-col justify-between rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A]"
+                    className="border-t border-black/[0.10] pt-5 dark:border-white/[0.12]"
                   >
-                    <div>
-                      <div className="flex items-center gap-2.5">
-                        <span className="inline-flex items-center rounded-full bg-[#D0FB6B] px-2.5 py-0.5 text-xs font-medium text-[#0E0E0E] tabular-nums">
-                          {rec.index}
-                        </span>
-                        <h3 className="text-[16px] font-medium tracking-[-0.015em] text-[#0E0E0E] dark:text-white">
-                          {rec.title}
-                        </h3>
-                      </div>
-
-                      <p className="mt-3.5 text-[14.5px] leading-[1.68] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
-                        {rec.detail}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 flex items-center gap-1.5 border-t border-black/[0.08] pt-3 text-[12px] font-medium text-[#6B6B6B] dark:border-white/[0.10] dark:text-[#9E9E9E]">
-                      <CheckCircle2
-                        size={14}
-                        className="text-[#0E0E0E] dark:text-[#D0FB6B]"
-                      />
-                      <span>{ui.caseStudyActionable}</span>
-                    </div>
+                    <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#6B6B6B] tabular-nums dark:text-[#D0FB6B]">
+                      {rec.index}
+                    </p>
+                    <h3 className="mt-2 text-[17px] font-medium tracking-[-0.02em] text-[#0E0E0E] md:text-[18px] dark:text-white">
+                      {rec.title}
+                    </h3>
+                    <p className="mt-2 text-[14.5px] leading-[1.65] font-normal text-[#52525B] tabular-nums dark:text-[#A1A1AA]">
+                      {rec.detail}
+                    </p>
                   </div>
                 ))}
               </div>
