@@ -189,200 +189,64 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
           liveDashboardLabel={ui.caseStudyLiveDashboard}
         />
 
-        {/* Case Study Body Content */}
+        {/* Unified Case Study Body Content */}
         <div className="mt-12 space-y-10">
-          {/* CONDITIONAL STRUCTURE C: GLOBAL LAYOFFS ANALYSIS (2020-2026) */}
-          {project.overviewAndQuestions && (
-            <section className="rounded-[22px] border border-black/[0.08] bg-[#F3F3F3] p-6 sm:p-8 dark:border-white/[0.10] dark:bg-[#1A1A1A]">
+          {/* 01 • Project Overview */}
+          <section className="rounded-[22px] border border-black/[0.08] bg-[#F3F3F3] p-6 sm:p-8 dark:border-white/[0.10] dark:bg-[#1A1A1A]">
+            <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
+              01 • {ui.caseStudyOverviewTitle}
+            </p>
+            <h2 className="mt-2 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
+              {ui.caseStudyOverviewTitle}
+            </h2>
+            <p className="mt-3 text-[15.5px] leading-[1.75] font-normal text-[#6B6B6B] tabular-nums sm:text-base dark:text-[#9E9E9E]">
+              {project.overview}
+            </p>
+          </section>
+
+          {/* 02 • Key Insights */}
+          <section>
+            <div className="mb-5">
               <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                01 • {ui.caseStudyOverviewTitle}
+                02 • {ui.caseStudyKeyFindings}
               </p>
-              <h2 className="mt-2 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
-                {ui.caseStudyOverviewTitle}
+              <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
+                {ui.caseStudyKeyFindings}
               </h2>
-              <p className="mt-3 text-[15.5px] leading-[1.75] font-normal text-[#6B6B6B] sm:text-base dark:text-[#9E9E9E]">
-                {project.overviewAndQuestions.paragraph}
-              </p>
+            </div>
 
-              <div className="mt-6 border-t border-black/[0.08] pt-6 dark:border-white/[0.10]">
-                <h3 className="text-sm font-medium text-[#0E0E0E] dark:text-white">
-                  {ui.caseStudyQuestionsHeading}
-                </h3>
-
-                <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                  {project.overviewAndQuestions.questions.map((question, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-3.5 rounded-[16px] border border-black/[0.06] bg-white p-4 dark:border-white/[0.08] dark:bg-[#242424]"
-                    >
-                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D0FB6B] text-[11px] font-medium text-[#0E0E0E] tabular-nums">
-                        0{idx + 1}
-                      </span>
-                      <p className="text-[14.5px] leading-[1.6] font-normal text-[#0E0E0E] dark:text-white">
-                        {question}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-          )}
-
-          {project.detailedInsights && project.detailedInsights.length > 0 && (
-            <section>
-              <div className="mb-5">
-                <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                  02 • {ui.caseStudyKeyFindings}
-                </p>
-                <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
-                  {ui.caseStudyKeyFindings}
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                {project.detailedInsights.map((insight, idx) => (
-                  <div
-                    key={insight.title}
-                    className="rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A]"
-                  >
+            <div
+              className={`grid grid-cols-1 gap-4 ${
+                project.keyInsights.length === 4
+                  ? "md:grid-cols-2"
+                  : "md:grid-cols-3"
+              }`}
+            >
+              {project.keyInsights.map((insight, idx) => (
+                <div
+                  key={insight.label}
+                  className="flex flex-col justify-between rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A]"
+                >
+                  <div>
                     <div className="flex items-center gap-2.5">
                       <span className="inline-flex items-center rounded-full bg-[#D0FB6B] px-2.5 py-0.5 text-xs font-medium text-[#0E0E0E] tabular-nums">
                         0{idx + 1}
                       </span>
-                      <h3 className="text-[16.5px] font-medium tracking-[-0.015em] text-[#0E0E0E] dark:text-white">
-                        {insight.title}
+                      <h3 className="text-[16px] font-medium tracking-[-0.015em] text-[#0E0E0E] dark:text-white">
+                        {insight.label}
                       </h3>
                     </div>
 
-                    <ul className="mt-4 space-y-2.5">
-                      {insight.bullets.map((bullet, bIdx) => (
-                        <li
-                          key={bIdx}
-                          className="flex items-start gap-2.5 text-[14.5px] leading-[1.68] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]"
-                        >
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0E0E0E] dark:bg-[#D0FB6B]" />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {project.topCompaniesTable && project.topCompaniesTable.length > 0 && (
-            <section>
-              <div className="mb-5">
-                <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                  03 • {ui.caseStudyTopCompaniesTitle}
-                </p>
-                <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
-                  {ui.caseStudyTopCompaniesTitle}
-                </h2>
-              </div>
-
-              <div className="overflow-hidden rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] dark:border-white/[0.10] dark:bg-[#1A1A1A]">
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[540px] border-collapse text-left">
-                    <thead>
-                      <tr className="border-b border-black/[0.08] bg-[#EAEAEA] text-[11px] font-medium tracking-wider text-[#6B6B6B] uppercase dark:border-white/[0.10] dark:bg-[#242424] dark:text-[#9E9E9E]">
-                        <th className="w-14 px-5 py-3.5">
-                          {ui.caseStudyTopCompaniesCols.rank}
-                        </th>
-                        <th className="px-5 py-3.5">
-                          {ui.caseStudyTopCompaniesCols.company}
-                        </th>
-                        <th className="px-5 py-3.5">
-                          {ui.caseStudyTopCompaniesCols.industry}
-                        </th>
-                        <th className="px-5 py-3.5">
-                          {ui.caseStudyTopCompaniesCols.stage}
-                        </th>
-                        <th className="px-5 py-3.5 text-right">
-                          {ui.caseStudyTopCompaniesCols.totalLaidOff}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-black/[0.06] text-[14.5px] dark:divide-white/[0.08]">
-                      {project.topCompaniesTable.map((row) => (
-                        <tr
-                          key={row.rank}
-                          className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
-                        >
-                          <td className="px-5 py-3.5 text-xs font-medium text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
-                            {row.rank}
-                          </td>
-                          <td className="px-5 py-3.5 font-medium text-[#0E0E0E] dark:text-white">
-                            {row.company}
-                          </td>
-                          <td className="px-5 py-3.5 text-[#6B6B6B] dark:text-[#9E9E9E]">
-                            {row.industry}
-                          </td>
-                          <td className="px-5 py-3.5">
-                            <span className="inline-flex rounded-full bg-white px-2.5 py-0.5 text-xs font-normal text-[#0E0E0E] dark:bg-[#242424] dark:text-white">
-                              {row.stage}
-                            </span>
-                          </td>
-                          <td className="px-5 py-3.5 text-right font-medium text-[#0E0E0E] tabular-nums dark:text-white">
-                            {row.totalLaidOff}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </section>
-          )}
-
-          {/* CONDITIONAL STRUCTURE A: PIZZA SALES */}
-          {project.businessContext && (
-            <section className="rounded-[22px] border border-black/[0.08] bg-[#F3F3F3] p-6 sm:p-8 dark:border-white/[0.10] dark:bg-[#1A1A1A]">
-              <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                01 • {ui.caseStudyBusinessContext}
-              </p>
-              <h2 className="mt-2 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
-                {ui.caseStudyBusinessContext}
-              </h2>
-              <p className="mt-3 text-[15.5px] leading-[1.75] font-normal text-[#6B6B6B] sm:text-base dark:text-[#9E9E9E]">
-                {project.businessContext}
-              </p>
-            </section>
-          )}
-
-          {project.keyFindings && project.keyFindings.length > 0 && (
-            <section className="rounded-[22px] border border-black/[0.08] bg-[#F3F3F3] p-6 sm:p-8 dark:border-white/[0.10] dark:bg-[#1A1A1A]">
-              <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                02 • {ui.caseStudyKeyFindings}
-              </p>
-              <h2 className="mt-2 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
-                {ui.caseStudyKeyFindings}
-              </h2>
-
-              <div className="mt-6 divide-y divide-black/[0.08] dark:divide-white/[0.10]">
-                {project.keyFindings.map((finding, idx) => (
-                  <div
-                    key={finding.label}
-                    className="flex flex-col gap-2 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:gap-6"
-                  >
-                    <div className="flex shrink-0 items-center gap-2.5 sm:w-[230px]">
-                      <span className="text-xs font-medium text-[#0E0E0E] tabular-nums dark:text-[#D0FB6B]">
-                        0{idx + 1}
-                      </span>
-                      <h3 className="text-[15.5px] font-medium text-[#0E0E0E] dark:text-white">
-                        {finding.label}
-                      </h3>
-                    </div>
-                    <p className="flex-1 text-[15px] leading-[1.7] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
-                      {finding.detail}
+                    <p className="mt-3.5 text-[14.5px] leading-[1.68] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
+                      {insight.detail}
                     </p>
                   </div>
-                ))}
-              </div>
-            </section>
-          )}
+                </div>
+              ))}
+            </div>
+          </section>
 
+          {/* 03 • Strategic Recommendations (Rendered when recommendations exist) */}
           {project.recommendations && project.recommendations.length > 0 && (
             <section>
               <div className="mb-5">
@@ -401,16 +265,25 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
                     className="flex flex-col justify-between rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A]"
                   >
                     <div>
-                      <span className="inline-flex items-center rounded-full bg-[#D0FB6B] px-3 py-1 text-xs font-medium text-[#0E0E0E] tabular-nums">
-                        {rec.index}
-                      </span>
-                      <p className="mt-4 text-[15px] leading-[1.68] font-normal text-[#0E0E0E] tabular-nums dark:text-white">
+                      <div className="flex items-center gap-2.5">
+                        <span className="inline-flex items-center rounded-full bg-[#D0FB6B] px-2.5 py-0.5 text-xs font-medium text-[#0E0E0E] tabular-nums">
+                          {rec.index}
+                        </span>
+                        <h3 className="text-[16px] font-medium tracking-[-0.015em] text-[#0E0E0E] dark:text-white">
+                          {rec.title}
+                        </h3>
+                      </div>
+
+                      <p className="mt-3.5 text-[14.5px] leading-[1.68] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
                         {rec.detail}
                       </p>
                     </div>
 
                     <div className="mt-5 flex items-center gap-1.5 border-t border-black/[0.08] pt-3 text-[12px] font-medium text-[#6B6B6B] dark:border-white/[0.10] dark:text-[#9E9E9E]">
-                      <CheckCircle2 size={14} className="text-[#0E0E0E] dark:text-[#D0FB6B]" />
+                      <CheckCircle2
+                        size={14}
+                        className="text-[#0E0E0E] dark:text-[#D0FB6B]"
+                      />
                       <span>{ui.caseStudyActionable}</span>
                     </div>
                   </div>
@@ -419,161 +292,42 @@ export function ProjectCaseStudyView({ slug }: { slug: string }) {
             </section>
           )}
 
-          {/* CONDITIONAL STRUCTURE B: NYC TRAFFIC (PAR & What–So What–Now What) */}
-          {project.parFramework && (
-            <section>
-              <div className="mb-5">
-                <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                  01 • {ui.caseStudyParTitle}
-                </p>
-                <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
-                  {ui.caseStudyParTitle}
-                </h2>
-                <p className="mt-1 text-sm font-normal text-[#6B6B6B] dark:text-[#9E9E9E]">
-                  {ui.caseStudyParSub}
-                </p>
-              </div>
+          {/* Uniform Closing Block: Workflow & Technical Details + GitHub CTA */}
+          <section className="flex flex-col gap-6 rounded-[22px] border border-black/[0.06] bg-[#F3F3F3] p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between dark:border-white/[0.08] dark:bg-[#161619]">
+            <div className="max-w-[660px]">
+              <p className="text-[11px] font-medium tracking-[0.12em] text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
+                {ui.caseStudyWorkflowEyebrow}
+              </p>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                {[
-                  {
-                    badge: "PROBLEM",
-                    title: ui.caseStudyParLabels.problemTitle,
-                    text: project.parFramework.problem,
-                  },
-                  {
-                    badge: "ACTION",
-                    title: ui.caseStudyParLabels.actionTitle,
-                    text: project.parFramework.action,
-                  },
-                  {
-                    badge: "RESULT",
-                    title: ui.caseStudyParLabels.resultTitle,
-                    text: project.parFramework.result,
-                  },
-                ].map((block, i) => (
-                  <div
-                    key={block.badge}
-                    className="flex flex-col justify-between rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] p-6 dark:border-white/[0.10] dark:bg-[#1A1A1A]"
+              <ul className="mt-3 space-y-2">
+                {project.workflowSummary.items.map((item) => (
+                  <li
+                    key={item.label}
+                    className="text-[14px] leading-[1.6] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]"
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-wider ${
-                            i === 2
-                              ? "bg-[#D0FB6B] text-[#0E0E0E]"
-                              : "bg-white text-[#0E0E0E] dark:bg-[#242424] dark:text-white"
-                          }`}
-                        >
-                          {block.badge}
-                        </span>
-                        <span className="text-xs text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
-                          0{i + 1}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-3.5 text-base font-medium tracking-[-0.015em] text-[#0E0E0E] dark:text-white">
-                        {block.title}
-                      </h3>
-
-                      <p className="mt-2 text-[14.5px] leading-[1.68] font-normal text-[#6B6B6B] tabular-nums dark:text-[#9E9E9E]">
-                        {block.text}
-                      </p>
-                    </div>
-                  </div>
+                    <strong className="font-medium text-[#0E0E0E] dark:text-white">
+                      {item.label}
+                    </strong>{" "}
+                    {item.detail}
+                  </li>
                 ))}
-              </div>
-            </section>
-          )}
+              </ul>
+            </div>
 
-          {project.whatSoWhatNowWhat &&
-            project.whatSoWhatNowWhat.length > 0 && (
-              <section>
-                <div className="mb-5">
-                  <p className="text-xs font-medium tracking-wider text-[#6B6B6B] uppercase dark:text-[#9E9E9E]">
-                    02 • {ui.caseStudyWswTitle}
-                  </p>
-                  <h2 className="mt-1.5 text-xl font-normal tracking-[-0.02em] text-[#0E0E0E] sm:text-2xl dark:text-white">
-                    {ui.caseStudyWswTitle}
-                  </h2>
-                  <p className="mt-1 text-sm font-normal text-[#6B6B6B] dark:text-[#9E9E9E]">
-                    {ui.caseStudyWswSub}
-                  </p>
-                </div>
-
-                <div className="space-y-4">
-                  {project.whatSoWhatNowWhat.map((item) => (
-                    <div
-                      key={item.title}
-                      className="overflow-hidden rounded-[20px] border border-black/[0.08] bg-[#F3F3F3] dark:border-white/[0.10] dark:bg-[#1A1A1A]"
-                    >
-                      <div className="border-b border-black/[0.08] bg-[#EAEAEA] px-6 py-3.5 dark:border-white/[0.10] dark:bg-[#242424]">
-                        <h3 className="text-base font-medium tracking-[-0.015em] text-[#0E0E0E] dark:text-white">
-                          {item.title}
-                        </h3>
-                      </div>
-
-                      <div className="grid grid-cols-1 divide-y divide-black/[0.08] md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-white/[0.10]">
-                        <div className="p-5">
-                          <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium tracking-wider text-[#6B6B6B] uppercase dark:bg-[#242424] dark:text-[#9E9E9E]">
-                            {ui.caseStudyWswTags.what}
-                          </span>
-                          <p className="mt-2.5 text-[14.5px] leading-[1.65] font-normal text-[#0E0E0E] tabular-nums dark:text-white">
-                            {item.what}
-                          </p>
-                        </div>
-
-                        <div className="p-5">
-                          <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium tracking-wider text-[#6B6B6B] uppercase dark:bg-[#242424] dark:text-[#9E9E9E]">
-                            {ui.caseStudyWswTags.soWhat}
-                          </span>
-                          <p className="mt-2.5 text-[14.5px] leading-[1.65] font-normal text-[#6B6B6B] dark:text-[#9E9E9E]">
-                            {item.soWhat}
-                          </p>
-                        </div>
-
-                        <div className="p-5">
-                          <span className="inline-block rounded-full bg-[#D0FB6B] px-2.5 py-0.5 text-[10px] font-medium tracking-wider text-[#0E0E0E] uppercase">
-                            {ui.caseStudyWswTags.nowWhat}
-                          </span>
-                          <p className="mt-2.5 text-[14.5px] leading-[1.65] font-medium text-[#0E0E0E] dark:text-white">
-                            {item.nowWhat}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-          {/* COMPACT REPOSITORY BANNER (For all projects with githubUrl) */}
-          {project.githubUrl && (
-            <section className="flex flex-col gap-4 rounded-[20px] border border-black/[0.06] bg-[#F3F3F3] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-white/[0.08] dark:bg-[#161619]">
-              <div className="max-w-[620px]">
-                <h3 className="text-[15px] font-medium text-[#0E0E0E] dark:text-white">
-                  {ui.caseStudyRepoBannerTitle}
-                </h3>
-                <p className="mt-1 text-[13.5px] leading-relaxed font-normal text-[#6B6B6B] dark:text-[#9E9E9E]">
-                  {ui.caseStudyRepoBannerSub}
-                </p>
-              </div>
-
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-black/[0.08] bg-white px-5 py-2.5 text-xs font-medium text-[#0E0E0E] transition-colors hover:bg-[#EAEAEA] sm:self-center dark:border-white/[0.10] dark:bg-[#242424] dark:text-white dark:hover:bg-[#2E2E2E]"
-              >
-                <GithubSmallIcon />
-                <span>{ui.caseStudyRepoBannerCta}</span>
-                <ArrowUpRight
-                  size={14}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </a>
-            </section>
-          )}
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full bg-[#0E0E0E] px-5 py-3 text-[13.5px] font-medium text-white transition-opacity hover:opacity-90 lg:self-center dark:bg-[#D0FB6B] dark:text-[#0E0E0E]"
+            >
+              <GithubSmallIcon />
+              <span>{project.workflowSummary.githubCtaLabel}</span>
+              <ArrowUpRight
+                size={15}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+          </section>
         </div>
 
         {/* Next Project Navigation Banner */}

@@ -36,38 +36,16 @@ export interface ProjectFindingItem {
 
 export interface ProjectRecommendationItem {
   index: string;
+  title: string;
   detail: string;
 }
 
-export interface ProjectParFramework {
-  problem: string;
-  action: string;
-  result: string;
-}
-
-export interface ProjectWhatSoWhatNowWhatItem {
-  title: string;
-  what: string;
-  soWhat: string;
-  nowWhat: string;
-}
-
-export interface ProjectOverviewQuestions {
-  paragraph: string;
-  questions: string[];
-}
-
-export interface ProjectDetailedInsight {
-  title: string;
-  bullets: string[];
-}
-
-export interface ProjectTopCompanyRow {
-  rank: number;
-  company: string;
-  industry: string;
-  stage: string;
-  totalLaidOff: string;
+export interface ProjectWorkflowSummary {
+  items: {
+    label: string;
+    detail: string;
+  }[];
+  githubCtaLabel: string;
 }
 
 export interface ProjectCaseStudy {
@@ -80,7 +58,7 @@ export interface ProjectCaseStudy {
   tags: string[];
   thumbnail: string;
   liveDashboardUrl?: string;
-  githubUrl?: string;
+  githubUrl: string;
   impactMetric: string;
   datasetMeta: {
     volume: string;
@@ -89,17 +67,10 @@ export interface ProjectCaseStudy {
     tools: string[];
   };
   kpis: ProjectKpi[];
-  /** Conditional Structure A (e.g. Pizza Sales) */
-  businessContext?: string;
-  keyFindings?: ProjectFindingItem[];
+  overview: string;
+  keyInsights: ProjectFindingItem[];
   recommendations?: ProjectRecommendationItem[];
-  /** Conditional Structure B (e.g. NYC Traffic Safety) */
-  parFramework?: ProjectParFramework;
-  whatSoWhatNowWhat?: ProjectWhatSoWhatNowWhatItem[];
-  /** Conditional Structure C (e.g. Global Layoffs Analysis 2020–2026) */
-  overviewAndQuestions?: ProjectOverviewQuestions;
-  detailedInsights?: ProjectDetailedInsight[];
-  topCompaniesTable?: ProjectTopCompanyRow[];
+  workflowSummary: ProjectWorkflowSummary;
 }
 
 export interface CapabilityItem {
@@ -178,37 +149,11 @@ export interface UiLabels {
   caseStudyZoomHint: string;
   caseStudyLiveDashboard: string;
   caseStudyViewGithub: string;
-  caseStudyRepoBannerTitle: string;
-  caseStudyRepoBannerSub: string;
-  caseStudyRepoBannerCta: string;
-  caseStudyBusinessContext: string;
+  caseStudyOverviewTitle: string;
   caseStudyKeyFindings: string;
   caseStudyRecommendations: string;
   caseStudyActionable: string;
-  caseStudyParTitle: string;
-  caseStudyParSub: string;
-  caseStudyParLabels: {
-    problemTitle: string;
-    actionTitle: string;
-    resultTitle: string;
-  };
-  caseStudyWswTitle: string;
-  caseStudyWswSub: string;
-  caseStudyWswTags: {
-    what: string;
-    soWhat: string;
-    nowWhat: string;
-  };
-  caseStudyOverviewTitle: string;
-  caseStudyQuestionsHeading: string;
-  caseStudyTopCompaniesTitle: string;
-  caseStudyTopCompaniesCols: {
-    rank: string;
-    company: string;
-    industry: string;
-    stage: string;
-    totalLaidOff: string;
-  };
+  caseStudyWorkflowEyebrow: string;
   caseStudyNextEyebrow: string;
   caseStudyNextCta: string;
   notFoundTitle: string;
@@ -397,57 +342,50 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
             delta: "Cakupan negara yang terdampak secara global",
           },
         ],
-        overviewAndQuestions: {
-          paragraph:
-            "Sepanjang 2020–2026, pasar tenaga kerja global mengalami tekanan beruntun mulai dari pandemi COVID-19, koreksi pasca-overhiring, hingga restrukturisasi efisiensi di berbagai sektor. Proyek ini mengolah catatan PHK mentah menjadi dataset terstruktur (Clean_Layoffs_Data) dan dashboard interaktif untuk menjawab empat pertanyaan utama:",
-          questions: [
-            "Kapan gelombang PHK global mencapai puncak dan bagaimana pola trennya dari tahun ke tahun?",
-            "Sektor industri mana yang mengalami pemangkasan tenaga kerja terbesar?",
-            "Negara mana yang mendominasi angka PHK secara global?",
-            "Perusahaan dan tahap pendanaan (stage) apa yang menjadi penyumbang PHK terbanyak?",
+        overview:
+          "Sepanjang 2020–2026, pasar tenaga kerja global mengalami tekanan beruntun mulai dari pandemi COVID-19, koreksi pasca-overhiring, hingga restrukturisasi efisiensi lintas sektor. Proyek ini membersihkan catatan PHK mentah di SQL menjadi dataset terstruktur (Clean_Layoffs_Data) dan menyajikannya dalam dashboard interaktif Looker Studio untuk memetakan gelombang puncak, sektor, negara, serta korporasi paling terdampak.",
+        keyInsights: [
+          {
+            label: "Tiga Fase Gelombang PHK",
+            detail:
+              "Setelah lonjakan awal pandemi (~25 ribu/bulan di 2020), PHK memuncak tajam pada awal 2023 di kisaran ~90–100 ribu karyawan/bulan sebelum berlanjut periodik di level 10–35 ribu/bulan sepanjang 2024–2026.",
+          },
+          {
+            label: "Dominasi Sektor Industri",
+            detail:
+              "Di luar kategori umum (Other ~117 ribu), hampir separuh PHK global terkonsentrasi di empat sektor teratas: Retail (~110 ribu), Hardware (~107 ribu), Consumer (~103 ribu), disusul Transportation (~71 ribu) & Finance (~70 ribu).",
+          },
+          {
+            label: "Konsentrasi di Amerika Serikat",
+            detail:
+              "Amerika Serikat mendominasi dengan 670.039 karyawan terdampak (70,7% dari total global), terpaut jauh di atas India (~70 ribu), Jerman (~32 ribu), dan Inggris (~25 ribu).",
+          },
+          {
+            label: "Korporasi Publik (Post-IPO)",
+            detail:
+              "Sepuluh perusahaan teratas—seluruhnya berstatus Post-IPO, dipimpin Amazon (59.810) dan Intel (43.167)—menyumbang 29,9% (283.490 karyawan) dari seluruh PHK global.",
+          },
+        ],
+        workflowSummary: {
+          githubCtaLabel: "Lihat Detail Lengkap & Skrip SQL di GitHub",
+          items: [
+            {
+              label: "SQL (MySQL / DBeaver):",
+              detail:
+                "Deduplikasi via ROW_NUMBER(), standardisasi teks & tanggal, serta penanganan nilai NULL.",
+            },
+            {
+              label: "Validasi (Excel / Sheets):",
+              detail:
+                "Verifikasi konsistensi tipe metrik & kelengkapan dataset bersih (Clean_Layoffs_Data).",
+            },
+            {
+              label: "Visualisasi (Looker Studio):",
+              detail:
+                "Dashboard interaktif 4 KPI, filter dinamis, tren bulanan, dan peringkat Top 10.",
+            },
           ],
         },
-        detailedInsights: [
-          {
-            title: "Tiga Fase Gelombang PHK (2020–2026)",
-            bullets: [
-              "Guncangan Awal Pandemi (Awal 2020): Lonjakan awal di kisaran ~25 ribu karyawan per bulan seiring pembatasan aktivitas global, lalu melandai sepanjang 2021.",
-              "Puncak Restrukturisasi Global (Akhir 2022 – Awal 2023): Aktivitas PHK melonjak tajam hingga mendekati ~90 ribu–100 ribu karyawan dalam satu bulan pada awal 2023 dipicu tekanan makroekonomi dan koreksi ekspansi besar-besaran.",
-              "Gelombang Berulang Pascapuncak (2024–2026): Meski turun dari puncak 2023, gelombang PHK tetap muncul secara periodik di kisaran ~10 ribu–35 ribu karyawan per bulan.",
-            ],
-          },
-          {
-            title: "Dominasi Sektor Industri Teratas",
-            bullets: [
-              "Di luar kategori umum/terdiversifikasi (Other, ~117 ribu), pemangkasan tenaga kerja terbesar terkonsentrasi pada sektor Retail (~110 ribu), Hardware (~107 ribu), Consumer (~103 ribu), serta Transportation (~71 ribu) & Finance (~70 ribu). Empat sektor teratas mencakup hampir setengah total PHK global, disusul Food, Healthcare, Infrastructure, dan Travel.",
-            ],
-          },
-          {
-            title: "Konsentrasi Geografis di Amerika Serikat",
-            bullets: [
-              "Amerika Serikat mendominasi dengan 670.039 karyawan terdampak (70,7% dari total PHK global).",
-              "Disusul dengan selisih sangat jauh oleh India (~70 ribu), Jerman (~32 ribu), Inggris (~25 ribu), Belanda (~22 ribu), Swedia (~21 ribu), Kanada (~17 ribu), Israel (~17 ribu), Brasil (~12 ribu), dan Australia (~9 ribu).",
-            ],
-          },
-          {
-            title: "Korporasi Publik (Post-IPO) sebagai Penggerak Utama",
-            bullets: [
-              "Sebanyak 283.490 karyawan—atau 29,9% dari seluruh PHK global—berasal hanya dari 10 perusahaan teratas. Seluruh perusahaan dalam Top 10 berada di tahap Post-IPO, menunjukkan efisiensi korporasi raksasa mendorong lonjakan angka kumulatif, sementara rata-rata 39,86% menggambarkan tingginya porsi pemangkasan pada perusahaan berskala lebih kecil.",
-            ],
-          },
-        ],
-        topCompaniesTable: [
-          { rank: 1, company: "Amazon", industry: "Retail", stage: "Post-IPO", totalLaidOff: "59.810" },
-          { rank: 2, company: "Intel", industry: "Hardware", stage: "Post-IPO", totalLaidOff: "43.167" },
-          { rank: 3, company: "Meta", industry: "Consumer", stage: "Post-IPO", totalLaidOff: "35.700" },
-          { rank: 4, company: "Microsoft", industry: "Other", stage: "Post-IPO", totalLaidOff: "35.355" },
-          { rank: 5, company: "Dell", industry: "Hardware", stage: "Post-IPO", totalLaidOff: "23.650" },
-          { rank: 6, company: "Oracle", industry: "Other", stage: "Post-IPO", totalLaidOff: "22.294" },
-          { rank: 7, company: "Cisco", industry: "Infrastructure", stage: "Post-IPO", totalLaidOff: "18.521" },
-          { rank: 8, company: "Salesforce", industry: "Sales", stage: "Post-IPO", totalLaidOff: "16.744" },
-          { rank: 9, company: "Tesla", industry: "Transportation", stage: "Post-IPO", totalLaidOff: "14.500" },
-          { rank: 10, company: "Google", industry: "Consumer", stage: "Post-IPO", totalLaidOff: "13.749" },
-        ],
       },
       {
         slug: "pizza-sales-performance-dashboard",
@@ -458,7 +396,8 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         category: "Business Intelligence",
         tags: ["Excel", "Looker Studio"],
         thumbnail: "/images/pizza-dashboard.png",
-        githubUrl: "https://github.com/qivoradev",
+        githubUrl:
+          "https://github.com/qivoradev/pizza-sales-performance-dashboard",
         impactMetric:
           "Evaluasi penjualan tahunan ($817.860,05 dari 21.350 transaksi), pola jam sibuk operasional, distribusi kategori menu, dan Top 5 SKU dalam dashboard BI interaktif.",
         datasetMeta: {
@@ -489,42 +428,65 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
             delta: "~2,3 loyang/pesanan",
           },
         ],
-        businessContext:
-          "Menjawab kebutuhan visibilitas efisiensi operasional jam sibuk, menu penggerak omzet & keseimbangan kategori, serta optimasi AOV dan jam sepi.",
-        keyFindings: [
+        overview:
+          "Pengelolaan operasional restoran pizza membutuhkan visibilitas jelas terhadap pola jam sibuk, menu penggerak omzet, dan potensi peningkatan rata-rata transaksi (AOV). Proyek ini mengolah 21.350 transaksi tahunan ($817.860,05) menggunakan Excel dan menyajikan dashboard interaktif di Looker Studio untuk mendukung penjadwalan staf, promo jam sepi, dan perencanaan stok.",
+        keyInsights: [
           {
-            label: "Pola Jam Sibuk",
+            label: "Pola Jam Sibuk & Jam Sepi",
             detail:
-              "Lunch Rush mulai 11.00 dan memuncak 12.00–13.00 (~2.500 pesanan/jam); Afternoon Dip 14.00–16.00 (~1.400 pesanan/jam); Dinner Rush memuncak 17.00–18.00 hingga tutup pukul 23.00.",
+              "Pesanan memuncak saat Lunch Rush (12.00–13.00, ~2.500 pesanan/jam) dan Dinner Rush (17.00–18.00), lalu turun signifikan saat Afternoon Dip (14.00–16.00, ~1.400 pesanan/jam).",
           },
           {
-            label: "Distribusi Kategori (seimbang)",
+            label: "Distribusi Kategori Seimbang",
             detail:
-              "Classic 26,9%, Supreme 25,5%, Chicken 24,0%, Veggie 23,7%.",
+              "Kontribusi penjualan terbagi sangat merata di seluruh kategori menu: Classic (26,9%), Supreme (25,5%), Chicken (24,0%), dan Veggie (23,7%).",
           },
           {
-            label: "Top 5 SKU by Revenue",
+            label: "Dominasi Menu Ayam di Top SKU",
             detail:
-              "(1) The Thai Chicken Pizza $43.434,25, (2) The Barbecue Chicken Pizza $42.768,00, (3) The California Chicken Pizza $41.409,50, (4) The Classic Deluxe Pizza $38.180,50, (5) The Spicy Italian Pizza $34.831,25.",
+              "Tiga menu ayam memimpin omzet tertinggi—Thai Chicken ($43.434,25), Barbecue Chicken ($42.768,00), dan California Chicken ($41.409,50)—disusul Classic Deluxe & Spicy Italian.",
           },
         ],
         recommendations: [
           {
             index: "01",
+            title: "Staggered Shift Jam Sibuk",
             detail:
-              "Penjadwalan staf bertahap (Staggered Shift) di jam 11.30–13.30 dan 16.30–18.30 untuk merespons lonjakan pesanan.",
+              "Terapkan penjadwalan staf bertahap pada pukul 11.30–13.30 dan 16.30–18.30 untuk merespons lonjakan pesanan.",
           },
           {
             index: "02",
+            title: "Promo Paket Jam Sepi",
             detail:
-              "Promo paket hemat personal / slice & minuman di jam sepi 14.00–16.00 untuk mendongkrak utilisasi dapur.",
+              "Hadirkan paket hemat personal atau slice & minuman pada pukul 14.00–16.00 untuk mendongkrak utilisasi dapur.",
           },
           {
             index: "03",
+            title: "Safety Stock Bahan Utama",
             detail:
-              "Pengamanan stok (safety stock) bahan baku fillet ayam serta saus Thai & BBQ demi mencegah risiko kekurangan stok.",
+              "Amankan stok penyangga fillet ayam serta saus Thai & BBQ guna mencegah kehabisan bahan pada menu terlaris.",
           },
         ],
+        workflowSummary: {
+          githubCtaLabel: "Lihat Detail Lengkap & Berkas di GitHub",
+          items: [
+            {
+              label: "Data Cleaning (Excel):",
+              detail:
+                "Validasi 21.350 pesanan & 49.574 loyang pizza, ekstraksi jam transaksi, serta perhitungan AOV ($38,31).",
+            },
+            {
+              label: "Analisis Operasional (Excel):",
+              detail:
+                "Pemetaan pola pesanan per jam, kontribusi 4 kategori menu, dan peringkat Top 5 SKU.",
+            },
+            {
+              label: "Visualisasi (Looker Studio):",
+              detail:
+                "Dashboard BI interaktif dengan filter kategori & tanggal untuk pemantauan performa cepat.",
+            },
+          ],
+        },
       },
       {
         slug: "nyc-traffic-safety-analysis",
@@ -535,7 +497,8 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         category: "Public Data Analytics",
         tags: ["Excel"],
         thumbnail: "/images/nyc-dashboard.png",
-        githubUrl: "https://github.com/qivoradev",
+        githubUrl:
+          "https://github.com/qivoradev/nyc-traffic-collision-analysis",
         impactMetric:
           "Analisis 238.421 catatan kecelakaan lalu lintas NYC (2021–2023) untuk memetakan wilayah rawan, jam puncak, dan akar penyebab utama berbasis kerangka PAR.",
         datasetMeta: {
@@ -566,40 +529,65 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
             delta: "487 cedera per 1.000 kecelakaan",
           },
         ],
-        parFramework: {
-          problem:
-            "Tingginya kecelakaan di NYC membutuhkan pemetaan lokasi rawan, waktu puncak, dan penyebab utama agar alokasi patroli & intervensi keselamatan tepat sasaran.",
-          action:
-            "Pembersihan nilai kosong & standarisasi nama borough, ekstraksi jam/bulan & rasio keparahan di Excel (PivotTable, PivotChart, Data Modeling), lalu membangun 4 sudut pandang analisis (Di Mana, Kapan Musiman, Kapan Jam, Kenapa).",
-          result:
-            "Brooklyn (76.416 / 32%) & Queens (63.751) menyumbang ±59% insiden; puncak musiman di bulan Maret (25.099 kasus); puncak harian sore 16.00–17.00; akar masalah dominan Driver Inattention/Distraction (58.308 kasus / ±25%), disusul Failure to Yield Right-of-Way dan Following Too Closely.",
-        },
-        whatSoWhatNowWhat: [
+        overview:
+          "Tingginya angka kecelakaan lalu lintas di New York City (238.421 insiden pada 2021–2023 dengan rasio cedera 48,7%) membutuhkan pemetaan berbasis data agar intervensi keselamatan tepat sasaran. Proyek ini membersihkan dan memodelkan catatan insiden di Microsoft Excel untuk mengidentifikasi wilayah rawan, waktu puncak, dan akar penyebab utama.",
+        keyInsights: [
           {
-            title: "1. Faktor Manusia (Distraksi)",
-            what: "1 dari 4 kecelakaan disebabkan oleh kelalaian atau distraksi pengemudi (58.308 kasus / ±25%).",
-            soWhat:
-              "Faktor perilaku pengemudi jauh lebih mematikan dan dominan dibandingkan faktor kerusakan teknis kendaraan.",
-            nowWhat:
-              "Prioritaskan kampanye edukasi anti-distraksi serta penegakan tilang elektronik di titik padat.",
+            label: "Faktor Manusia Dominan",
+            detail:
+              "1 dari 4 kecelakaan (58.308 kasus / ±25%) dipicu kelalaian atau distraksi pengemudi, diikuti Failure to Yield dan Following Too Closely—jauh melampaui kerusakan teknis kendaraan.",
           },
           {
-            title: "2. Konsentrasi Wilayah (Brooklyn & Queens)",
-            what: "±59% dari total insiden terkonsentrasi di 2 borough: Brooklyn (76.416) dan Queens (63.751).",
-            soWhat:
-              "Intervensi keselamatan kota yang terfokus pada kedua wilayah ini menyelesaikan lebih dari separuh masalah.",
-            nowWhat:
-              "Perkuat rambu peringatan, pos pantau, dan patroli aktif di persimpangan rawan kedua area.",
+            label: "Konsentrasi Wilayah (59%)",
+            detail:
+              "Lebih dari separuh insiden terkonsentrasi hanya di dua borough, yakni Brooklyn (76.416 kasus / 32%) dan Queens (63.751 kasus).",
           },
           {
-            title: "3. Waktu Sibuk Sore (14.00–18.00)",
-            what: "Lonjakan stabil sore hari yang memuncak pada jam 16.00–17.00 akibat arus komuter pulang kerja.",
-            soWhat:
-              "Kombinasi volume kendaraan tinggi dan akumulasi kelelahan pengendara meningkatkan risiko tabrakan.",
-            nowWhat:
-              "Perketat rekayasa lalu lintas dan siagakan unit patroli aktif pada jam 14.00–18.00.",
+            label: "Puncak Musiman & Jam Sore",
+            detail:
+              "Insiden memuncak secara musiman di bulan Maret (25.099 kasus) dengan puncak harian stabil pada sore hari pukul 16.00–17.00 saat arus komuter pulang kerja.",
           },
         ],
+        recommendations: [
+          {
+            index: "01",
+            title: "Penegakan Anti-Distraksi",
+            detail:
+              "Prioritaskan kampanye keselamatan perilaku berkendara serta penegakan tilang elektronik di koridor lalu lintas padat.",
+          },
+          {
+            index: "02",
+            title: "Fokus Brooklyn & Queens",
+            detail:
+              "Perkuat rambu peringatan, pos pantau, dan patroli aktif di persimpangan rawan kedua borough penyumbang 59% kasus.",
+          },
+          {
+            index: "03",
+            title: "Rekayasa Jam Sibuk Sore",
+            detail:
+              "Siagakan unit patroli aktif dan optimalkan rekayasa lalu lintas pada rentang pukul 14.00–18.00 saat kelelahan komuter meningkat.",
+          },
+        ],
+        workflowSummary: {
+          githubCtaLabel: "Lihat Detail Lengkap & Workbook di GitHub",
+          items: [
+            {
+              label: "Data Cleaning (Excel):",
+              detail:
+                "Pembersihan nilai kosong, standarisasi nama borough, dan ekstraksi variabel jam, bulan, serta rasio keparahan.",
+            },
+            {
+              label: "Data Modeling (Excel):",
+              detail:
+                "Agregasi 238.421 catatan menggunakan PivotTable, PivotChart, dan relasi model data untuk 4 sudut pandang analisis.",
+            },
+            {
+              label: "Dashboard & Storytelling:",
+              detail:
+                "Ringkasan visual spasial-temporal (Di Mana, Kapan Musiman, Kapan Jam, Kenapa) dengan kerangka rekomendasi terukur.",
+            },
+          ],
+        },
       },
     ],
     capabilitiesSection: {
@@ -785,41 +773,11 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       caseStudyZoomHint: "Perbesar Dashboard",
       caseStudyLiveDashboard: "Buka Dashboard",
       caseStudyViewGithub: "Lihat di GitHub",
-      caseStudyRepoBannerTitle:
-        "Ingin melihat detail teknis, skrip SQL, & dataset?",
-      caseStudyRepoBannerSub:
-        "Dokumentasi lengkap, alur pembersihan data, dan berkas proyek tersedia di GitHub.",
-      caseStudyRepoBannerCta: "Buka GitHub",
-      caseStudyBusinessContext: "Latar Belakang Bisnis",
+      caseStudyOverviewTitle: "Ringkasan Proyek",
       caseStudyKeyFindings: "Temuan Utama",
       caseStudyRecommendations: "Rekomendasi Strategis",
       caseStudyActionable: "Strategi Siap Eksekusi",
-      caseStudyParTitle: "Kerangka PAR",
-      caseStudyParSub:
-        "Pendekatan terstruktur (Problem – Action – Result) untuk memetakan persoalan keselamatan publik dari data mentah hingga kesimpulan utama.",
-      caseStudyParLabels: {
-        problemTitle: "Permasalahan Utama",
-        actionTitle: "Tindakan & Pemodelan Data",
-        resultTitle: "Hasil & Temuan Kuantitatif",
-      },
-      caseStudyWswTitle: "Kerangka What – So What – Now What",
-      caseStudyWswSub:
-        "Menerjemahkan fakta statistik menjadi implikasi risiko dan rekomendasi intervensi lapangan.",
-      caseStudyWswTags: {
-        what: "What (Fakta)",
-        soWhat: "So What (Makna)",
-        nowWhat: "Now What (Aksi)",
-      },
-      caseStudyOverviewTitle: "Ringkasan & Fokus Analisis",
-      caseStudyQuestionsHeading: "Empat Pertanyaan Utama Analisis",
-      caseStudyTopCompaniesTitle: "Top 10 Perusahaan Terdampak",
-      caseStudyTopCompaniesCols: {
-        rank: "#",
-        company: "Perusahaan",
-        industry: "Industri",
-        stage: "Tahap (Stage)",
-        totalLaidOff: "Total Karyawan PHK",
-      },
+      caseStudyWorkflowEyebrow: "ALUR KERJA & DETAIL TEKNIS",
       caseStudyNextEyebrow: "• Studi Kasus Lainnya",
       caseStudyNextCta: "Buka Studi Kasus",
       notFoundTitle: "Halaman atau studi kasus tidak ditemukan.",
@@ -925,57 +883,50 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
             delta: "Global geographic footprint of recorded layoffs",
           },
         ],
-        overviewAndQuestions: {
-          paragraph:
-            "Between 2020 and 2026, the global labor market experienced successive waves of disruption—from the COVID-19 pandemic shock and post-overhiring corrections to efficiency-driven corporate restructuring across industries. This project transforms raw layoff records into a structured analytical dataset (Clean_Layoffs_Data) and an interactive BI dashboard to answer four core questions:",
-          questions: [
-            "When did global layoff waves peak, and how did the trend evolve year over year?",
-            "Which industry sectors experienced the largest workforce reductions?",
-            "Which countries accounted for the highest volume of layoffs globally?",
-            "Which companies and funding stages contributed the most to cumulative layoffs?",
+        overview:
+          "Between 2020 and 2026, the global labor market faced successive disruptions—from the COVID-19 pandemic shock and post-overhiring corrections to cross-sector efficiency restructuring. This project cleans raw layoff records in SQL into a structured dataset (Clean_Layoffs_Data) and presents them in an interactive Looker Studio dashboard to map peak waves, sectors, countries, and the most affected corporations.",
+        keyInsights: [
+          {
+            label: "Three Layoff Waves",
+            detail:
+              "Following the initial pandemic surge (~25k/month in 2020), layoffs peaked sharply in early 2023 at ~90k–100k employees/month before continuing periodically at 10k–35k/month through 2024–2026.",
+          },
+          {
+            label: "Top Industry Concentration",
+            detail:
+              "Beyond general categories (Other ~117k), nearly half of global layoffs were concentrated in four leading sectors: Retail (~110k), Hardware (~107k), Consumer (~103k), followed by Transportation (~71k) and Finance (~70k).",
+          },
+          {
+            label: "United States Concentration",
+            detail:
+              "The United States dominated with 670,039 affected employees (70.7% of the global total), far ahead of India (~70k), Germany (~32k), and the United Kingdom (~25k).",
+          },
+          {
+            label: "Public Corporations (Post-IPO)",
+            detail:
+              "The top 10 companies—all at the Post-IPO stage, led by Amazon (59,810) and Intel (43,167)—accounted for 29.9% (283,490 employees) of all global layoffs.",
+          },
+        ],
+        workflowSummary: {
+          githubCtaLabel: "View Full Details & SQL Scripts on GitHub",
+          items: [
+            {
+              label: "SQL (MySQL / DBeaver):",
+              detail:
+                "Deduplication via ROW_NUMBER(), text & date standardization, and NULL value handling.",
+            },
+            {
+              label: "Validation (Excel / Sheets):",
+              detail:
+                "Metric type consistency and schema completeness verification on Clean_Layoffs_Data.",
+            },
+            {
+              label: "Visualization (Looker Studio):",
+              detail:
+                "Interactive 4-KPI dashboard with dynamic filters, monthly trends, and Top 10 rankings.",
+            },
           ],
         },
-        detailedInsights: [
-          {
-            title: "Three Waves of Global Layoffs (2020–2026)",
-            bullets: [
-              "Early Pandemic Shock (Early 2020): An initial surge of ~25k affected employees per month as global lockdowns hit, followed by a calm recovery period throughout 2021.",
-              "Global Restructuring Peak (Late 2022 – Early 2023): Layoff activity spiked dramatically to nearly ~90k–100k employees in a single month in early 2023, driven by macroeconomic tightening and post-expansion corrections.",
-              "Post-Peak Recurring Waves (2024–2026): While down from the 2023 peak, periodic layoff waves persisted in the ~10k–35k employees/month range.",
-            ],
-          },
-          {
-            title: "Dominance of Top Industry Sectors",
-            bullets: [
-              "Beyond diversified/general categories (Other, ~117k), the largest workforce cuts were concentrated in Retail (~110k), Hardware (~107k), Consumer (~103k), as well as Transportation (~71k) and Finance (~70k). The top four sectors account for nearly half of all global layoffs, followed by Food, Healthcare, Infrastructure, and Travel.",
-            ],
-          },
-          {
-            title: "Geographic Concentration in the United States",
-            bullets: [
-              "The United States dominated with 670,039 affected employees (70.7% of total global layoffs).",
-              "Followed at a wide distance by India (~70k), Germany (~32k), the United Kingdom (~25k), the Netherlands (~22k), Sweden (~21k), Canada (~17k), Israel (~17k), Brazil (~12k), and Australia (~9k).",
-            ],
-          },
-          {
-            title: "Public Corporations (Post-IPO) as Primary Drivers",
-            bullets: [
-              "A total of 283,490 affected employees—or 29.9% of all global layoffs—came from just the top 10 companies. Every company in the Top 10 is at the Post-IPO stage, demonstrating that enterprise efficiency drives cumulative headcount totals, while the 39.86% average layoff rate highlights severe proportional cuts among smaller firms.",
-            ],
-          },
-        ],
-        topCompaniesTable: [
-          { rank: 1, company: "Amazon", industry: "Retail", stage: "Post-IPO", totalLaidOff: "59,810" },
-          { rank: 2, company: "Intel", industry: "Hardware", stage: "Post-IPO", totalLaidOff: "43,167" },
-          { rank: 3, company: "Meta", industry: "Consumer", stage: "Post-IPO", totalLaidOff: "35,700" },
-          { rank: 4, company: "Microsoft", industry: "Other", stage: "Post-IPO", totalLaidOff: "35,355" },
-          { rank: 5, company: "Dell", industry: "Hardware", stage: "Post-IPO", totalLaidOff: "23,650" },
-          { rank: 6, company: "Oracle", industry: "Other", stage: "Post-IPO", totalLaidOff: "22,294" },
-          { rank: 7, company: "Cisco", industry: "Infrastructure", stage: "Post-IPO", totalLaidOff: "18,521" },
-          { rank: 8, company: "Salesforce", industry: "Sales", stage: "Post-IPO", totalLaidOff: "16,744" },
-          { rank: 9, company: "Tesla", industry: "Transportation", stage: "Post-IPO", totalLaidOff: "14,500" },
-          { rank: 10, company: "Google", industry: "Consumer", stage: "Post-IPO", totalLaidOff: "13,749" },
-        ],
       },
       {
         slug: "pizza-sales-performance-dashboard",
@@ -986,7 +937,8 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         category: "Business Intelligence",
         tags: ["Excel", "Looker Studio"],
         thumbnail: "/images/pizza-dashboard.png",
-        githubUrl: "https://github.com/qivoradev",
+        githubUrl:
+          "https://github.com/qivoradev/pizza-sales-performance-dashboard",
         impactMetric:
           "Annual sales evaluation ($817,860.05 across 21,350 orders), operational peak-hour patterns, menu category balance, and Top 5 SKUs in an interactive BI dashboard.",
         datasetMeta: {
@@ -1017,42 +969,65 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
             delta: "~2.3 pizzas/order",
           },
         ],
-        businessContext:
-          "Addresses the need for clear visibility into peak-hour operational efficiency, revenue-driving menu items & category balance, as well as AOV and off-peak optimization.",
-        keyFindings: [
+        overview:
+          "Managing pizza restaurant operations requires clear visibility into peak-hour demand, revenue-driving menu items, and average order value (AOV) growth potential. This project models 21,350 annual transactions ($817,860.05) in Excel and delivers an interactive Looker Studio dashboard to guide staff scheduling, off-peak promotions, and inventory planning.",
+        keyInsights: [
           {
-            label: "Peak Ordering Hours",
+            label: "Peak & Off-Peak Hours",
             detail:
-              "Lunch Rush begins at 11:00 and peaks between 12:00–13:00 (~2,500 orders/hr); Afternoon Dip occurs at 14:00–16:00 (~1,400 orders/hr); Dinner Rush peaks at 17:00–18:00 through closing at 23:00.",
+              "Orders peak during Lunch Rush (12:00–13:00, ~2,500 orders/hr) and Dinner Rush (17:00–18:00), dropping significantly during the Afternoon Dip (14:00–16:00, ~1,400 orders/hr).",
           },
           {
-            label: "Balanced Category Distribution",
+            label: "Balanced Category Mix",
             detail:
-              "Classic 26.9%, Supreme 25.5%, Chicken 24.0%, Veggie 23.7%.",
+              "Sales contribution is evenly distributed across all four menu categories: Classic (26.9%), Supreme (25.5%), Chicken (24.0%), and Veggie (23.7%).",
           },
           {
-            label: "Top 5 SKUs by Revenue",
+            label: "Chicken SKUs Lead Revenue",
             detail:
-              "(1) The Thai Chicken Pizza $43,434.25, (2) The Barbecue Chicken Pizza $42,768.00, (3) The California Chicken Pizza $41,409.50, (4) The Classic Deluxe Pizza $38,180.50, (5) The Spicy Italian Pizza $34,831.25.",
+              "Three chicken pizzas top annual revenue—Thai Chicken ($43,434.25), Barbecue Chicken ($42,768.00), and California Chicken ($41,409.50)—followed by Classic Deluxe and Spicy Italian.",
           },
         ],
         recommendations: [
           {
             index: "01",
+            title: "Peak-Hour Staggered Shifts",
             detail:
-              "Implement staggered staff shifts during 11:30–13:30 and 16:30–18:30 to absorb peak order surges cleanly.",
+              "Deploy staggered staff schedules during 11:30–13:30 and 16:30–18:30 to absorb peak order surges smoothly.",
           },
           {
             index: "02",
+            title: "Off-Peak Value Bundles",
             detail:
-              "Launch value personal combos / slice & beverage promos during the 14:00–16:00 afternoon dip to lift kitchen utilization.",
+              "Introduce personal value combos or slice-and-drink promos from 14:00–16:00 to lift afternoon kitchen utilization.",
           },
           {
             index: "03",
+            title: "Core Ingredient Safety Stock",
             detail:
               "Maintain safety stock buffers for chicken fillet, Thai sauce, and BBQ sauce to prevent stockouts on top-grossing SKUs.",
           },
         ],
+        workflowSummary: {
+          githubCtaLabel: "View Full Details & Files on GitHub",
+          items: [
+            {
+              label: "Data Cleaning (Excel):",
+              detail:
+                "Validated 21,350 orders & 49,574 pizzas sold, extracted order hours, and calculated AOV ($38.31).",
+            },
+            {
+              label: "Operational Analysis (Excel):",
+              detail:
+                "Mapped hourly demand curves, 4 menu category shares, and Top 5 revenue-generating SKUs.",
+            },
+            {
+              label: "Visualization (Looker Studio):",
+              detail:
+                "Interactive BI dashboard with category and date filters for rapid performance monitoring.",
+            },
+          ],
+        },
       },
       {
         slug: "nyc-traffic-safety-analysis",
@@ -1063,7 +1038,8 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
         category: "Public Data Analytics",
         tags: ["Excel"],
         thumbnail: "/images/nyc-dashboard.png",
-        githubUrl: "https://github.com/qivoradev",
+        githubUrl:
+          "https://github.com/qivoradev/nyc-traffic-collision-analysis",
         impactMetric:
           "Analysis of 238,421 NYC motor vehicle collision records (2021–2023) mapping high-risk boroughs, peak hours, and primary root causes using the PAR framework.",
         datasetMeta: {
@@ -1094,40 +1070,65 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
             delta: "487 injuries per 1,000 crashes",
           },
         ],
-        parFramework: {
-          problem:
-            "High collision volume across NYC required clear mapping of high-risk locations, peak windows, and root causes to direct patrols and safety interventions accurately.",
-          action:
-            "Cleaned missing values & standardized borough names, extracted hour/month dimensions & severity ratios in Excel (PivotTable, PivotChart, Data Modeling), and structured 4 analytical views (Where, Seasonal When, Hourly When, Why).",
-          result:
-            "Brooklyn (76,416 / 32%) & Queens (63,751) account for ~59% of incidents; seasonal peak occurs in March (25,099 crashes); daily peak hits 16:00–17:00; leading root cause is Driver Inattention/Distraction (58,308 cases / ~25%), followed by Failure to Yield Right-of-Way and Following Too Closely.",
-        },
-        whatSoWhatNowWhat: [
+        overview:
+          "High motor vehicle collision volume in New York City (238,421 incidents across 2021–2023 with a 48.7% injury rate) requires data-driven mapping to target safety interventions effectively. This project cleans and models incident records in Microsoft Excel to identify high-risk boroughs, peak hours, and primary root causes.",
+        keyInsights: [
           {
-            title: "1. Human Factor (Driver Distraction)",
-            what: "1 in 4 collisions is caused by driver inattention or distraction (58,308 cases / ~25%).",
-            soWhat:
-              "Driver behavior is far more critical and dominant than mechanical vehicle failures.",
-            nowWhat:
-              "Prioritize anti-distraction awareness campaigns and automated traffic enforcement across high-density corridors.",
+            label: "Dominant Human Factor",
+            detail:
+              "1 in 4 collisions (58,308 cases / ~25%) is caused by driver inattention or distraction, followed by Failure to Yield and Following Too Closely—far exceeding mechanical failures.",
           },
           {
-            title: "2. Geographic Concentration (Brooklyn & Queens)",
-            what: "~59% of all incidents are concentrated in just 2 boroughs: Brooklyn (76,416) and Queens (63,751).",
-            soWhat:
-              "Targeted safety interventions in these two boroughs address more than half of the citywide problem.",
-            nowWhat:
-              "Reinforce warning signage, monitoring posts, and active patrols at high-risk intersections in both boroughs.",
+            label: "Geographic Concentration (59%)",
+            detail:
+              "More than half of all incidents are concentrated in just two boroughs: Brooklyn (76,416 cases / 32%) and Queens (63,751 cases).",
           },
           {
-            title: "3. Afternoon Rush Window (14:00–18:00)",
-            what: "A steady afternoon surge peaks at 16:00–17:00 driven by evening commuter volume.",
-            soWhat:
-              "Combining heavy traffic density with end-of-day driver fatigue sharply elevates collision risk.",
-            nowWhat:
-              "Tighten traffic engineering controls and deploy active patrol units between 14:00 and 18:00.",
+            label: "Seasonal & Afternoon Peak",
+            detail:
+              "Incidents peak seasonally in March (25,099 cases) with a consistent daily surge between 16:00–17:00 during evening commuter traffic.",
           },
         ],
+        recommendations: [
+          {
+            index: "01",
+            title: "Anti-Distraction Enforcement",
+            detail:
+              "Prioritize driver awareness campaigns and automated traffic enforcement across high-density corridors.",
+          },
+          {
+            index: "02",
+            title: "Focus on Brooklyn & Queens",
+            detail:
+              "Reinforce warning signage, monitoring posts, and active patrols at high-risk intersections across both boroughs accounting for 59% of crashes.",
+          },
+          {
+            index: "03",
+            title: "Afternoon Rush Engineering",
+            detail:
+              "Deploy active patrol units and optimize traffic engineering controls between 14:00 and 18:00 when commuter fatigue peaks.",
+          },
+        ],
+        workflowSummary: {
+          githubCtaLabel: "View Full Details & Workbook on GitHub",
+          items: [
+            {
+              label: "Data Cleaning (Excel):",
+              detail:
+                "Missing value treatment, borough standardization, and extraction of hour, month, and severity ratio variables.",
+            },
+            {
+              label: "Data Modeling (Excel):",
+              detail:
+                "Aggregated 238,421 records using PivotTables, PivotCharts, and data model relationships across 4 analytical views.",
+            },
+            {
+              label: "Dashboard & Storytelling:",
+              detail:
+                "Spatio-temporal visual summary (Where, Seasonal When, Hourly When, Why) paired with measurable safety recommendations.",
+            },
+          ],
+        },
       },
     ],
     capabilitiesSection: {
@@ -1312,43 +1313,13 @@ export const portfolioByLang: Record<Language, PortfolioConfig> = {
       caseStudyRole: "ROLE",
       caseStudyTools: "TOOLS",
       caseStudyZoomHint: "Enlarge Dashboard",
-      caseStudyLiveDashboard: "Live Dashboard",
+      caseStudyLiveDashboard: "Open Dashboard",
       caseStudyViewGithub: "View on GitHub",
-      caseStudyRepoBannerTitle:
-        "Want to inspect the SQL scripts, methodology, & dataset?",
-      caseStudyRepoBannerSub:
-        "Full technical documentation, cleaning workflow, and project files are available on GitHub.",
-      caseStudyRepoBannerCta: "Open GitHub",
-      caseStudyBusinessContext: "Business Context",
-      caseStudyKeyFindings: "Key Findings",
+      caseStudyOverviewTitle: "Project Overview",
+      caseStudyKeyFindings: "Key Insights",
       caseStudyRecommendations: "Strategic Recommendations",
       caseStudyActionable: "Actionable Strategy",
-      caseStudyParTitle: "PAR Framework",
-      caseStudyParSub:
-        "A structured methodology (Problem – Action – Result) mapping public safety challenges from raw data to quantitative outcomes.",
-      caseStudyParLabels: {
-        problemTitle: "Core Problem",
-        actionTitle: "Data Cleaning & Modeling",
-        resultTitle: "Quantitative Results",
-      },
-      caseStudyWswTitle: "What – So What – Now What Framework",
-      caseStudyWswSub:
-        "Translating statistical facts into risk implications and actionable field interventions.",
-      caseStudyWswTags: {
-        what: "What (Fact)",
-        soWhat: "So What (Meaning)",
-        nowWhat: "Now What (Action)",
-      },
-      caseStudyOverviewTitle: "Overview & Analysis Focus",
-      caseStudyQuestionsHeading: "Four Core Analytical Questions",
-      caseStudyTopCompaniesTitle: "Top 10 Companies Affected",
-      caseStudyTopCompaniesCols: {
-        rank: "#",
-        company: "Company",
-        industry: "Industry",
-        stage: "Funding Stage",
-        totalLaidOff: "Total Laid Off",
-      },
+      caseStudyWorkflowEyebrow: "WORKFLOW & TECHNICAL DETAILS",
       caseStudyNextEyebrow: "• Other Case Study",
       caseStudyNextCta: "Open Case Study",
       notFoundTitle: "Page or case study not found.",
